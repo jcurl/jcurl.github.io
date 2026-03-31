@@ -1,0 +1,92 @@
+<doc>
+  <assembly>
+    <name>_InheritedDocs_</name>
+  </assembly>
+  <members>
+  <member name="M:RJCP.IO.Storage.Win32.VolumeDeviceInfoWin32.ToString">
+  
+<summary>Returns a string that represents the current object.</summary><returns>A string that represents the current object.</returns></member><member name="M:RJCP.IO.Storage.Win32.VolumeDeviceInfoWin32.GetHashCode">
+  
+<summary>Serves as the default hash function.</summary><returns>A hash code for the current object.</returns></member><member name="M:RJCP.IO.Storage.Win32.VolumeDeviceInfoWin32.Equals(System.Object)">
+  
+<summary>Determines whether the specified object is equal to the current object.</summary><param name="obj">The object to compare with the current object.</param><returns><see langword="true" /> if the specified object  is equal to the current object; otherwise, <see langword="false" />.</returns></member><member name="P:RJCP.Diagnostics.CpuId.Intel.AuthenticAmdCpu.CpuVendor">
+  
+<summary>
+            Gets the CPU vendor.
+            </summary><value>The CPU vendor.</value></member><member name="M:RJCP.Diagnostics.CpuId.Intel.CacheTopo.ToString">
+  
+<summary>Returns a string that represents the current object.</summary><returns>A string that represents the current object.</returns></member><member name="M:RJCP.Diagnostics.CpuId.Intel.CpuRegisters.GetCpuId(System.Int32,System.Int32)">
+  
+<summary>
+            Call the CPU Identification Register function.
+            </summary><param name="function">The function number.</param><param name="subfunction">The sub-function number.</param><returns>The results of the function call.</returns><remarks>
+            If <see cref="P:RJCP.Diagnostics.CpuId.Intel.ICpuRegisters.IsOnline" />, querying a register that hasn't been cached will cause the register to be queried
+            directly from the CPU from the current thread. If not <see cref="P:RJCP.Diagnostics.CpuId.Intel.ICpuRegisters.IsOnline" />, this function can return
+            <see langword="null" />.
+            </remarks></member><member name="P:RJCP.Diagnostics.CpuId.Intel.CpuRegisters.IsOnline">
+  
+<summary>
+            Gets a value indicating whether this instance is online.
+            </summary><value>Returns <see langword="true" /> if this instance is online; otherwise, <see langword="false" />.</value></member><member name="M:RJCP.Diagnostics.CpuId.Intel.CpuRegisters.GetEnumerator">
+  
+<summary>Returns an enumerator that iterates through the collection.</summary><returns>An enumerator that can be used to iterate through the collection.</returns></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.CpuVendor">
+  
+<summary>
+            Gets the CPU vendor.
+            </summary><value>The CPU vendor.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.VendorId">
+  
+<summary>
+            Gets the vendor identifier, usually a short string.
+            </summary><value>The vendor identifier.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.Registers">
+  
+<summary>
+            Access to the CPUID registers for the CPU.
+            </summary><value>The CPUID registers.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.Description">
+  
+<summary>
+            Gets a more detailed description of the CPU.
+            </summary><value>The detailed description of the CPU.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.BrandString">
+  
+<summary>
+            Gets the brand string for the processor.
+            </summary><value>The brand string for the processor.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.ProcessorSignature">
+  
+<summary>
+            Gets the processor signature, from CPUID Function 01h.
+            </summary><value>The processor signature.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.Family">
+  
+<summary>
+            Gets the calculated CPU family, from CPUID Function 01h.
+            </summary><value>The CPU family.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.Model">
+  
+<summary>
+            Gets the calculated CPU model, from CPUID Function 01h.
+            </summary><value>The CPU model.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.Stepping">
+  
+<summary>
+            Gets the CPU stepping, from CPUID Function 01h.
+            </summary><value>The CPU stepping.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.ProcessorType">
+  
+<summary>
+            Gets the type of the processor, from CPUID Function 01h.
+            </summary><value>The type of the processor.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.Features">
+  
+<summary>
+            Gets the CPU features known and available.
+            </summary><value>The features known and available.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.Topology">
+  
+<summary>
+            Gets the topology.
+            </summary><value>The topology for the core.</value></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenericIntelCpuBase.FeatureLevel">
+  
+<summary>
+            Gets the AMD64 feature level.
+            </summary><value>The AMD64 feature level.</value><remarks>
+            The AMD64 feature level is defined in the AMD64 ABI. More information can be found at
+            https://gitlab.com/x86-psABIs/x86-64-ABI.
+            </remarks></member><member name="P:RJCP.Diagnostics.CpuId.Intel.GenuineIntelCpu.CpuVendor">
+  
+<summary>
+            Gets the CPU vendor.
+            </summary><value>The CPU vendor.</value></member></members>
+</doc>

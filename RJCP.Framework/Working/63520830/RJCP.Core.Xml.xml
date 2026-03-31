@@ -1,0 +1,1669 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>RJCP.Core.Xml</name>
+  </assembly>
+  <members>
+    <member name="T:RJCP.Core.Xml.XmlDocumentExtensions">
+      <summary>
+            Extension methods for common use cases within the <see cref="N:System.Xml" /> namespace.
+            </summary>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlDocumentExtensions.CreateElement(System.Xml.XmlDocument,System.String,System.String,System.Xml.XmlNamespaceManager)">
+      <summary>
+            Creates an <see cref="T:System.Xml.XmlElement" />.
+            </summary>
+      <param name="doc">The XML Document.</param>
+      <param name="prefix">The prefix of the new element (if any). <see cref="F:System.String.Empty" /> and <see langword="null" /> are equivalent.</param>
+      <param name="localName">The local name of the new element.</param>
+      <param name="nsMgr">The <see cref="T:System.Xml.XmlNamespaceManager" /> to resolve the prefix.</param>
+      <returns>The new <see cref="T:System.Xml.XmlElement" />.</returns>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="doc" /> is <see langword="null" />;
+            <para>- or -</para><paramref name="localName" /> is <see langword="null" />;
+            <para>- or -</para><paramref name="nsMgr" /> is <see langword="null" />.
+            </exception>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlExtensions">
+      <summary>
+            Extension methods for common use cases within the <see cref="N:System.Xml" /> namespace.
+            </summary>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlExtensions.SanitizeXml10(System.String)">
+      <summary>
+            Converts any character which is not allowed according to XML 1.0 to a textual representation.
+            </summary>
+      <param name="input">The input that should be sanitized.</param>
+      <returns>The sanitized input string.</returns>
+      <remarks>
+            This method is used to sanitize output which is intended for human readable input. It is not intended for
+            storing information that might need to be reverted back - for that you should use a different encoding, such
+            as Base64 encoding for general binary input data.
+            <para>See XML Recommendation 1.0 Section 2.2 Characters.</para><para>Char ::= #x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] | [#x10000-#x10FFFF]</para></remarks>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlNodeEventArgs">
+      <summary>
+            Object data when reading XML, called by delegates defined in <see cref="T:RJCP.Core.Xml.XmlTreeNode" />.
+            </summary>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlNodeEventArgs.#ctor(System.Xml.XmlReader,System.Xml.XmlNamespaceManager,RJCP.Core.Xml.XmlTreeSettings,System.Object)">
+      <summary>
+            Initializes a new instance of the <see cref="T:RJCP.Core.Xml.XmlNodeEventArgs" /> class.
+            </summary>
+      <param name="reader">The reader being used to read the XML.</param>
+      <param name="xmlnsmgr">
+            The namespace manager for global prefixes, or <see langword="null" /> if none defined.
+            </param>
+      <param name="treeSettings">The tree settings.</param>
+      <param name="userObject">The user object data.</param>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlNodeEventArgs.Reader">
+      <summary>
+            Gets the reader being used to read the XML.
+            </summary>
+      <value>The reader being used to read the XML.</value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlNodeEventArgs.XmlNamespaceManager">
+      <summary>
+            Gets the XML namespace manager for global prefixes.
+            </summary>
+      <value>
+            The XML namespace manager for global prefixes. May be <see langword="null" />, which indicates no namespaces
+            in the global context is defined.
+            </value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlNodeEventArgs.TreeSettings">
+      <summary>
+            Gets the tree settings used when reading with <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </summary>
+      <value>The tree settings.</value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlNodeEventArgs.UserObject">
+      <summary>
+            User object data, that can be used to pass information along to other delegates in the tree.
+            </summary>
+      <value>User object data, that can be used to pass information along to other delegates in the tree.</value>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlNodeExtensions">
+      <summary>
+            Extension methods for common use cases within the <see cref="N:System.Xml" /> namespace.
+            </summary>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlNodeExtensions.InsertAfter(System.Xml.XmlElement,System.Xml.XmlElement)">
+      <summary>
+             Inserts the child immediately after the reference node.
+             </summary>
+      <param name="refChild">The reference child.</param>
+      <param name="newChild">The new child.</param>
+      <returns>The node being inserted.</returns>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="refChild" /> is <see langword="null" />;
+             <para>- or -</para><paramref name="newChild" /> is <see langword="null" />.
+             </exception>
+      <exception cref="T:System.InvalidOperationException">
+             This node is of a type that does not allow child nodes of the type of the <paramref name="newChild" /> node;
+             <para>- or -</para>
+             The <paramref name="newChild" /> is an ancestor of this node.
+             </exception>
+      <exception cref="T:System.ArgumentException">
+             The <paramref name="newChild" /> was created from a different document than the one that created this node.
+             <para>- or -</para>
+            This node is read-only.
+             </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlNodeExtensions.InsertBefore(System.Xml.XmlElement,System.Xml.XmlElement)">
+      <summary>
+            Inserts the child immediately before the reference node.
+            </summary>
+      <param name="refChild">The reference child.</param>
+      <param name="newChild">The new child.</param>
+      <returns>The node being inserted.</returns>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="refChild" /> is <see langword="null" />;
+            <para>- or -</para><paramref name="newChild" /> is <see langword="null" />.
+            </exception>
+      <exception cref="T:System.InvalidOperationException">
+            This node is of a type that does not allow child nodes of the type of the <paramref name="newChild" /> node;
+            <para>- or -</para>
+            The <paramref name="newChild" /> is an ancestor of this node.
+            </exception>
+      <exception cref="T:System.ArgumentException">
+            The <paramref name="newChild" /> was created from a different document than the one that created this node.
+            <para>- or -</para>
+            This node is read-only.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlNodeExtensions.RemoveElement(System.Xml.XmlElement)">
+      <summary>
+            Removes the specified old child.
+            </summary>
+      <param name="oldChild">The old child node.</param>
+      <returns>The node removed. Or <see langword="null" /> if the node has no parent.</returns>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="oldChild" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlNodeExtensions.AppendAttribute(System.Xml.XmlElement,System.String,System.String)">
+      <summary>
+            Appends the attribute to the end of the attributes for the current node..
+            </summary>
+      <param name="node">The node to append the attribute to.</param>
+      <param name="attribute">The attribute name that should be appended.</param>
+      <param name="value">The value of the attribute that should be assigned.</param>
+      <returns>The <see cref="T:System.Xml.XmlAttribute" /> that was created and appended.</returns>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="node" /> is <see langword="null" />;
+            <para>- or -</para><paramref name="attribute" /> is <see langword="null" />.
+            </exception>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlNodeList">
+      <summary>
+            Provides a list of <see cref="T:RJCP.Core.Xml.XmlTreeNode" />.
+            </summary>
+      <remarks>
+            When adding nodes to this list, the <see cref="T:System.ArgumentException" /> shall be raised if the name of the tag
+            through the <see cref="P:RJCP.Core.Xml.XmlTreeNode.Name" /> is whitespace or <see cref="F:System.String.Empty" />.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlNodeList.OnAdd(RJCP.Core.Xml.XmlTreeNode)">
+      <summary>
+            A derived class can override this method to perform additional checks on the item before it is added.
+            </summary>
+      <param name="item">The item to add.</param>
+      <exception cref="T:System.ArgumentException">Item name may not be empty or whitespace</exception>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlReaderExtensions">
+      <summary>
+            Extension methods for common use cases within the <see cref="N:System.Xml" /> namespace.
+            </summary>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.SkipToEndElement(System.Xml.XmlReader)">
+      <summary>
+            Skip XML to move the cursor to the end element of the current node.
+            </summary>
+      <param name="xmlReader">The XML reader.</param>
+      <remarks>
+            This method is similar to <see cref="M:System.Xml.XmlReader.Skip" />, but instead of advancing to the next
+            XmlReader.NodeType == XmlNodeType.Element, it advances to the XmlNodeType.EndElement for the current
+            depth.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.GetPosition(System.Xml.XmlReader)">
+      <summary>
+            Returns an object describing position information for an XML node.
+            </summary>
+      <param name="xmlReader">The XML reader.</param>
+      <returns>An object describing position information for the current XML node.</returns>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.Throw(System.Xml.XmlReader,System.String)">
+      <summary>
+            Throws the specified message.
+            </summary>
+      <param name="xmlReader">The XML reader.</param>
+      <param name="message">The message to provide in the exception.</param>
+      <exception cref="T:System.Xml.XmlException">The user exception.</exception>
+      <remarks>
+            If the <see cref="T:System.Xml.XmlReader" /> provided supports the <see cref="T:System.Xml.IXmlLineInfo" />, line information is added to
+            the exception allowing for better identification of the error location.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.Throw(System.Xml.XmlReader,System.String,System.Object[])">
+      <summary>
+            Throws the specified message.
+            </summary>
+      <param name="xmlReader">The XML reader.</param>
+      <param name="format">The formatting string for generating the message.</param>
+      <param name="args">Arguments for the <paramref name="format" />.</param>
+      <exception cref="T:System.Xml.XmlException">The user exception.</exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="format" /> or <paramref name="args" /> is <see langword="null" />.
+            </exception>
+      <exception cref="T:System.FormatException">
+        <paramref name="format" /> is invalid.
+            <para>- or -</para>
+            The index of a format item is less than zero, or greater than or equal to the length of the
+            <paramref name="args" /> array.
+            </exception>
+      <remarks>
+            If the <see cref="T:System.Xml.XmlReader" /> provided supports the <see cref="T:System.Xml.IXmlLineInfo" />, line information is added to
+            the exception allowing for better identification of the error location.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.Throw(System.Xml.XmlReader,System.String,System.Exception)">
+      <summary>
+            Throws the specified message.
+            </summary>
+      <param name="xmlReader">The XML reader.</param>
+      <param name="message">The message to provide in the exception.</param>
+      <param name="innerException">The inner exception which caused this exception.</param>
+      <exception cref="T:System.Xml.XmlException">The user exception.</exception>
+      <remarks>
+            If the <see cref="T:System.Xml.XmlReader" /> provided supports the <see cref="T:System.Xml.IXmlLineInfo" />, line information is added to
+            the exception allowing for better identification of the error location.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.Throw(System.Xml.XmlReader,System.Xml.IXmlLineInfo,System.String)">
+      <summary>
+            Throws the specified message.
+            </summary>
+      <param name="xmlReader">The XML reader.</param>
+      <param name="position">
+            An optional parameter describing the position at when the exception occurred. If <see langword="null" />, no
+            position information is used.
+            </param>
+      <param name="message">The message to provide in the exception.</param>
+      <exception cref="T:System.Xml.XmlException">The user exception.</exception>
+      <remarks>
+            If the <see cref="T:System.Xml.XmlReader" /> provided supports the <see cref="T:System.Xml.IXmlLineInfo" />, line information is added to
+            the exception allowing for better identification of the error location.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.Throw(System.Xml.XmlReader,System.Xml.IXmlLineInfo,System.String,System.Object[])">
+      <summary>
+            Throws the specified message.
+            </summary>
+      <param name="xmlReader">The XML reader.</param>
+      <param name="position">
+            An optional parameter describing the position at when the exception occurred. If <see langword="null" />, no
+            position information is used.
+            </param>
+      <param name="format">The formatting string for generating the message.</param>
+      <param name="args">Arguments for the <paramref name="format" />.</param>
+      <exception cref="T:System.Xml.XmlException">The user exception.</exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="format" /> or <paramref name="args" /> is <see langword="null" />.
+            </exception>
+      <exception cref="T:System.FormatException">
+        <paramref name="format" /> is invalid.
+            <para>- or -</para>
+            The index of a format item is less than zero, or greater than or equal to the length of the
+            <paramref name="args" /> array.
+            </exception>
+      <remarks>
+            If the <see cref="T:System.Xml.XmlReader" /> provided supports the <see cref="T:System.Xml.IXmlLineInfo" />, line information is added to
+            the exception allowing for better identification of the error location.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.Throw(System.Xml.XmlReader,System.Xml.IXmlLineInfo,System.String,System.Exception)">
+      <summary>
+            Throws the specified message.
+            </summary>
+      <param name="xmlReader">The XML reader.</param>
+      <param name="position">
+            An optional parameter describing the position at when the exception occurred. If <see langword="null" />, no
+            position information is used.
+            </param>
+      <param name="message">The message to provide in the exception.</param>
+      <param name="innerException">The inner exception which caused this exception.</param>
+      <exception cref="T:System.Xml.XmlException">The user exception.</exception>
+      <remarks>
+            If the <see cref="T:System.Xml.XmlReader" /> provided supports the <see cref="T:System.Xml.IXmlLineInfo" />, line information is added to
+            the exception allowing for better identification of the error location.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.Throw(System.Xml.IXmlLineInfo,System.String)">
+      <summary>
+            Throws the specified position.
+            </summary>
+      <param name="position">
+            An optional parameter describing the position at when the exception occurred. If <see langword="null" />, no
+            position information is used.
+            </param>
+      <param name="message">The message to provide in the exception.</param>
+      <exception cref="T:System.Xml.XmlException">The user exception.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlReaderExtensions.Throw(System.Xml.IXmlLineInfo,System.String,System.Exception)">
+      <summary>
+            Throws the specified position.
+            </summary>
+      <param name="position">
+            An optional parameter describing the position at when the exception occurred. If <see langword="null" />, no
+            position information is used.
+            </param>
+      <param name="message">The message to provide in the exception.</param>
+      <param name="innerException">The inner exception which caused this exception.</param>
+      <exception cref="T:System.Xml.XmlException">The user exception.</exception>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlTextEventArgs">
+      <summary>
+            Object data when reading XML, called by delegates defined in <see cref="T:RJCP.Core.Xml.XmlTreeNode" />.
+            </summary>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTextEventArgs.#ctor(System.Xml.XmlReader,System.Xml.XmlNamespaceManager,RJCP.Core.Xml.XmlTreeSettings,System.Object,System.String)">
+      <summary>
+            Initializes a new instance of the <see cref="T:RJCP.Core.Xml.XmlTextEventArgs" /> class.
+            </summary>
+      <param name="reader">The reader being used to read the XML.</param>
+      <param name="xmlnsmgr">
+            The namespace manager for global prefixes, or <see langword="null" /> if none defined.
+            </param>
+      <param name="treeSettings">The tree settings.</param>
+      <param name="userObject">The user object data.</param>
+      <param name="text">The text that was read from the reader.</param>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTextEventArgs.Text">
+      <summary>
+            Gets the text that is read from the reader.
+            </summary>
+      <value>The text that is read from the reader.</value>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlProcessing">
+      <summary>
+            XML Processing Delegate.
+            </summary>
+      <param name="node">The node for which the delegate is relevant.</param>
+      <param name="args">The <see cref="T:RJCP.Core.Xml.XmlNodeEventArgs" /> instance containing the event data.</param>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlTextProcessing">
+      <summary>
+            XML Processing Delegate for Text.
+            </summary>
+      <param name="node">The node for which the delegate is relevant.</param>
+      <param name="args">The <see cref="T:RJCP.Core.Xml.XmlTextEventArgs" /> instance containing the event data.</param>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlTreeNode">
+      <summary>
+            A node in the XML Tree, with the root given by <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </summary>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.#ctor">
+      <summary>
+            Initializes a new instance of the <see cref="T:RJCP.Core.Xml.XmlTreeNode" /> class. This is for a root tree only.
+            </summary>
+      <remarks>
+            Using this constructor instantiates a node that has no name. This node cannot be assigned to the
+            <see cref="T:RJCP.Core.Xml.XmlNodeList" />, making it the root node.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.#ctor(System.String)">
+      <summary>
+            Initializes a new instance of the <see cref="T:RJCP.Core.Xml.XmlTreeNode" /> class for specific element name.
+            </summary>
+      <param name="nodeName">
+            Name of the node which matches the <see cref="F:System.Xml.XmlNodeType.Element" /><see cref="P:System.Xml.XmlReader.Name" />.
+            </param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="nodeName" /> may not be <see langword="null" />.
+            </exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="nodeName" /> may not be an empty string, or is invalid.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.#ctor(System.String,System.String)">
+      <summary>
+            Initializes a new instance of the <see cref="T:RJCP.Core.Xml.XmlTreeNode" /> class with a prefix and local name.
+            </summary>
+      <param name="prefix">The name space prefix alias.</param>
+      <param name="localName">Name of the local XML element.</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="prefix" /> or <paramref name="localName" /> is <see langword="null" />.
+            </exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="localName" /> may not be an empty string, or is invalid;
+            <para>- or -</para><paramref name="prefix" /> may not be an empty string, or is invalid.
+            </exception>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.Name">
+      <summary>
+            Gets the name of this node.
+            </summary>
+      <value>The name of this XML node.</value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.Prefix">
+      <summary>
+            Gets the name space prefix alias, or <see cref="F:System.String.Empty" /> if not defined.
+            </summary>
+      <value>
+            The XML name space prefix alias.
+            </value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.LocalName">
+      <summary>
+            Gets the local name of the XML element.
+            </summary>
+      <value>
+            The local name of the XML element.
+            </value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.Nodes">
+      <summary>
+            A list of all nodes that may be found under this node.
+            </summary>
+      <value>The list of all nodes that may be found under this node.</value>
+      <remarks>This property defines the tree structure of the XML tree.</remarks>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.ProcessElement">
+      <summary>
+            The delegate to call when processing a <see cref="F:System.Xml.XmlNodeType.Element" />.
+            </summary>
+      <value>The delegate to call when processing a <see cref="F:System.Xml.XmlNodeType.Element" />.</value>
+      <remarks>
+            When reading the <see cref="T:System.Xml.XmlReader" /> and finding the node type <see cref="F:System.Xml.XmlNodeType.Element" />, the
+            list of all nodes ( <see cref="P:RJCP.Core.Xml.XmlTreeNode.Nodes" />) is searched from parent node with a <see cref="P:System.Xml.XmlReader.Name" />
+            that matches. When a match is found, the <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessElement" /> delegate of that node is called.
+            <para>
+            The delegate passes the <see cref="T:RJCP.Core.Xml.XmlTreeNode" /> that matched, and a <see cref="T:RJCP.Core.Xml.XmlNodeEventArgs" /> which
+            contains the current <see cref="T:System.Xml.XmlReader" /> and a user object <see cref="P:RJCP.Core.Xml.XmlNodeEventArgs.UserObject" />
+            as passed from the parent node.
+            </para><para>
+            The delegate may replace the value of the <see cref="P:RJCP.Core.Xml.XmlNodeEventArgs.UserObject" /> with something else,
+            that will then be given to all other delegates down in the XML Tree. When the processing is complete, the
+            user object is replaced.
+            </para><para>This delegate is called from the root node in the case it is being read from a subtree.</para><para>
+            As XML trees are a recursive data structure, it might be required to call a function that has its own XML
+            reading implementation for the current portion of the tree. There is support in <see cref="T:RJCP.Core.Xml.XmlTreeNode" />
+            XML parsing to allow this, so long on return of this delegate hasn't moved, or points to the end element
+            when it returns. For example, calling <see cref="M:System.Xml.XmlReader.ReadElementContentAsString" /> would move the
+            reader to the end element, which is detected and then assumed that the node has been read.
+            </para><para>
+            One must not call <see cref="M:System.Xml.XmlReader.Skip" /> in this method, or advance the node to the beginning of
+            the next element in the tree at the same level. If after the advancing of the
+            <see cref="P:RJCP.Core.Xml.XmlNodeEventArgs.Reader" /> the names of the elements are the same (as often is for list type
+            XML structures), the parser will enter into the node without calling <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessElement" />, instead
+            of calling this delegate <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessElement" /> for the next element that should normally be done,
+            as it cannot identify that something has changed.
+            </para><para>
+            If you must call a function with the subtree and that function advances to the beginning of the next
+            element, you must instead provide it with a copy of the XML at the current node with a call to
+            <see cref="M:System.Xml.XmlReader.ReadSubtree" />. The function will receive a copy of the subtree, and the current
+            <see cref="P:RJCP.Core.Xml.XmlNodeEventArgs.Reader" /> will advance to the next element as if <see cref="M:System.Xml.XmlReader.Read" />
+            was called, which a call to <see cref="M:RJCP.Core.Xml.XmlReaderExtensions.SkipToEndElement(System.Xml.XmlReader)" /> can help by moving to
+            the end element, putting the <see cref="P:RJCP.Core.Xml.XmlNodeEventArgs.Reader" /> at the correct position.
+            </para></remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.OnProcessElement(RJCP.Core.Xml.XmlNodeEventArgs)">
+      <summary>
+            Handles the <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessElement" /> delegate.
+            </summary>
+      <param name="args">The <see cref="T:RJCP.Core.Xml.XmlNodeEventArgs" /> instance containing the event data.</param>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.ProcessUnknownElement">
+      <summary>
+            The delegate to call when processing a <see cref="F:System.Xml.XmlNodeType.Element" /> for an element that is unknown.
+            </summary>
+      <value>
+            The delegate to call when processing a <see cref="F:System.Xml.XmlNodeType.Element" /> when it is not found in the
+            <see cref="P:RJCP.Core.Xml.XmlTreeNode.Nodes" /> list.
+            </value>
+      <remarks>
+            When reading the <see cref="T:System.Xml.XmlReader" /> and finding the node type <see cref="F:System.Xml.XmlNodeType.Element" />, the
+            list of all nodes ( <see cref="P:RJCP.Core.Xml.XmlTreeNode.Nodes" />) is searched from parent node with a <see cref="P:System.Xml.XmlReader.Name" />
+            that matches. When no match is found, the <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessUnknownElement" /> delegate of that parent is
+            called.
+            <para>
+            If this delegate is specified, it must properly parse the unknown part of the tree to avoid a stack
+            mismatch between the tree from the current parent node <see cref="P:RJCP.Core.Xml.XmlTreeNode.Nodes" />, and the
+            <see cref="T:System.Xml.XmlReader" />. All data must be parsed for the current node, so that the reader is positioned at
+            the beginning of the next element parallel to this one, exactly as documented by the
+            <see cref="M:System.Xml.XmlReader.Skip" /> method. This normally means performing one additional read with
+            <see cref="M:System.Xml.XmlReader.Read" /> after finding the appropriate end element.
+            </para><para>
+            If this delegate is not specified (it remains <see langword="null" />), a call to
+            <see cref="M:System.Xml.XmlReader.Skip" /> is made automatically.
+            </para><para>This delegate is never called from the root node.</para></remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.OnProcessUnknownElement(RJCP.Core.Xml.XmlNodeEventArgs)">
+      <summary>
+            Handles the <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessUnknownElement" /> delegate.
+            </summary>
+      <param name="args">The <see cref="T:RJCP.Core.Xml.XmlNodeEventArgs" /> instance containing the event data.</param>
+      <returns>
+            Returns <see langword="true" /> if the delegate was handled, <see langword="false" /> otherwise. When this
+            method returns <see langword="false" />, the reader will automatically call <see cref="M:System.Xml.XmlReader.Skip" /> to
+            advance to the next element
+            </returns>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.ProcessTextElement">
+      <summary>
+            The delegate to call when processing a <see cref="F:System.Xml.XmlNodeType.Text" /> portion of the XML file.
+            </summary>
+      <value>
+            The delegate to call when processing a <see cref="F:System.Xml.XmlNodeType.Text" /> portion of the XML file.
+            </value>
+      <remarks>
+            Use this delegate when reading text blocks within the XML file. For example, to read an integer from the
+            text block within the element, call <c>int.Parse(e.Reader.Value);</c>.
+            <para>This delegate is never called from the root node.</para></remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.OnProcessTextElement(RJCP.Core.Xml.XmlTextEventArgs)">
+      <summary>
+            Handles the <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessTextElement" /> delegate.
+            </summary>
+      <param name="args">The <see cref="T:RJCP.Core.Xml.XmlTextEventArgs" /> instance containing the event data.</param>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.ProcessEndElement">
+      <summary>
+            The delegate to call when finished processing a <see cref="F:System.Xml.XmlNodeType.Element" />.
+            </summary>
+      <value>The delegate to call when finished processing a <see cref="F:System.Xml.XmlNodeType.Element" />.</value>
+      <remarks>
+            When a node is finished processing, either because it is empty ( <see cref="P:System.Xml.XmlReader.IsEmptyElement" />)
+            or the end element ( <see cref="F:System.Xml.XmlNodeType.EndElement" />) is found. Upon parsing the node, the
+            <see cref="P:RJCP.Core.Xml.XmlNodeEventArgs.UserObject" /> is reset to what it was before the call to
+            <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessElement" />.
+            <para>This delegate is never called from the root node.</para></remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.OnProcessEndElement(RJCP.Core.Xml.XmlNodeEventArgs)">
+      <summary>
+            Handles the <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessEndElement" /> delegate.
+            </summary>
+      <param name="args">The <see cref="T:RJCP.Core.Xml.XmlNodeEventArgs" /> instance containing the event data.</param>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.XmlStackEntry.Node">
+      <summary>
+            Gets the parent node.
+            </summary>
+      <value>The parent node.</value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.XmlStackEntry.Name">
+      <summary>
+            Gets the name of the child node.
+            </summary>
+      <value>The name of the child node.</value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeNode.XmlStackEntry.UserObject">
+      <summary>
+            Gets the user object state of the parent node.
+            </summary>
+      <value>The user object state of the parent node.</value>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.XmlContext.Pop">
+      <summary>
+            Pops the parent node from the stack.
+            </summary>
+      <returns>The <see cref="T:RJCP.Core.Xml.XmlTreeNode.XmlStackEntry" /> with parent node details.</returns>
+      <remarks>
+            Also restores context at the time this class was pushed with
+            <see cref="M:RJCP.Core.Xml.XmlTreeNode.XmlContext.Push(RJCP.Core.Xml.XmlTreeNode,System.String,System.Object)" />.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.XmlContext.Peek">
+      <summary>
+            Peeks the parent node from the stack.
+            </summary>
+      <returns>The <see cref="T:RJCP.Core.Xml.XmlTreeNode.XmlStackEntry" /> with parent node details.</returns>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.XmlContext.Push(RJCP.Core.Xml.XmlTreeNode,System.String,System.Object)">
+      <summary>
+            Pushes the current node on the stack to start processing the new node.
+            </summary>
+      <param name="node">The current node.</param>
+      <param name="name">The name of the new node.</param>
+      <param name="userObject">The user object to restore when popping.</param>
+      <remarks>
+            Also pushes the context of this class to the stack that it can be restored on <see cref="M:RJCP.Core.Xml.XmlTreeNode.XmlContext.Pop" />.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.Read(System.Xml.XmlReader,RJCP.Core.Xml.XmlNodeList,System.Xml.XmlNamespaceManager,RJCP.Core.Xml.XmlTreeSettings,System.Boolean,System.Object)">
+      <summary>
+            Reads the XML file.
+            </summary>
+      <param name="reader">The reader to use when reading the XML file.</param>
+      <param name="rootList">The root list defining the top level of the XML file.</param>
+      <param name="xmlnsmgr">
+            The namespace manager for mapping XML namespaces to prefixes which are used in the
+            <paramref name="rootList" />.
+            </param>
+      <param name="treeSettings">
+            The <see cref="T:RJCP.Core.Xml.XmlTreeSettings" /> which configure the behavior while reading the XML tree.
+            </param>
+      <param name="skip">
+            Skip reading the first element and process the current state of the <paramref name="reader" />.
+            </param>
+      <param name="userObject">The initial user object.</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="reader" /> may not be <see langword="null" />.
+            <para>- or -</para><paramref name="rootList" /> may not be <see langword="null" />.
+            </exception>
+      <remarks>
+            This method is called by the root node, <see cref="T:RJCP.Core.Xml.XmlTreeReader" />, to read through the XML. When called,
+            it will only process one top level XML element. So if called with a freshly created
+            <see cref="T:System.Xml.XmlReader" /> on a file, it will read the entire file (as XML states there should not be more
+            than one top level XML element). If this is called on sub-nodes within the XML tree, it will need to be
+            called multiple times, and will return the XML reader in the state of the last read element.
+            <para>
+            If the <paramref name="xmlnsmgr" /> is not <see langword="null" />, this will be used when mapping from a
+            prefix defined in each <see cref="M:RJCP.Core.Xml.XmlTreeNode.#ctor(System.String,System.String)" /> constructor, so that the application can
+            define an XML namespace and the prefix expected, irrespective of what is actually in the XML file being
+            read. This satisfies the requirement that two XML files are identical if two different prefixes for a name
+            space are used, but are the same namespace themselves. The helper function
+            <see cref="M:RJCP.Core.Xml.XmlTreeNode.GetXmlNsMgr(System.Collections.Generic.IDictionary{System.String,System.String})" /> can be used to create a namespace manager.
+            </para></remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.PostProcessElement(RJCP.Core.Xml.XmlTreeNode.XmlContext,RJCP.Core.Xml.XmlTreeNode.XmlPosition@)">
+      <summary>
+            Processes the XmlReader after it's determined the position of the XmlReader has moved.
+            </summary>
+      <param name="xmlContext">The context of the reader.</param>
+      <param name="xmlPos">The XML position.</param>
+      <returns>
+            A value if the XmlReader is at the end of the current element as given by <paramref name="xmlPos" />. If the
+            return value is <see langword="true" />, then parsing should not call <see cref="M:System.Xml.XmlReader.Read" />, but
+            instead parse the current node. If the result is <see langword="false" />, then call
+            <see cref="M:System.Xml.XmlReader.Read" /> to advance to the next node before processing it.
+            </returns>
+      <remarks>
+            This method should only be called if it's known that the position of the <paramref name="xmlContext" />.
+            <see cref="T:System.Xml.XmlReader" /> has moved after processing the element. This can be determined by checking the
+            <paramref name="xmlPos" /> parameter <see cref="M:RJCP.Core.Xml.XmlTreeNode.XmlPosition.IsMoved(System.Xml.XmlReader)" />. That check is not done
+            here for performance.
+            <para>
+            The <paramref name="xmlPos" /> is a <see langword="ref" /> to a <see langword="struct" /> (value type), for
+            performance reasons so it isn't copied when passed here (although its contents are not changed). The
+            <see cref="T:RJCP.Core.Xml.XmlTreeNode.XmlPosition" /> is a <see langword="struct" /> and not a <see langword="class" /> so that it is
+            allocated on the stack and not on the global heap, thus being slightly faster.
+            </para></remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.GetXmlNsMgr(System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Creates an XML Namespace Manager given a dictionary of namespaces.
+            </summary>
+      <param name="xmlns">The dictionary where the key is the prefix, and the value is the namespace.</param>
+      <returns>An <see cref="T:System.Xml.XmlNamespaceManager" /> that can be used for mapping top level namespaces.</returns>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeNode.GetXmlNsMgr(System.Xml.XmlReader,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Creates an XML Namespace Manager given a dictionary of namespaces.
+            </summary>
+      <param name="reader">
+            The reader to share the name table with. If <see langword="null" />, then a new nametable is generated.
+            </param>
+      <param name="xmlns">The dictionary where the key is the prefix, and the value is the namespace.</param>
+      <returns>An <see cref="T:System.Xml.XmlNamespaceManager" /> that can be used for mapping top level namespaces.</returns>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlTreeReader">
+      <summary>
+             Read an XML file described by a tree structure.
+             </summary>
+      <remarks>
+             The <see cref="T:RJCP.Core.Xml.XmlTreeReader" /> is a class that reads an XML file, matching the elements found with the tree
+             structure exposed of the property <see cref="P:RJCP.Core.Xml.XmlTreeNode.Nodes" />. The <see cref="T:RJCP.Core.Xml.XmlTreeReader" /> describes
+             the root node of the XML tree.
+             <para>
+             Using this class requires instantiation and then creating the tree structure and assigning it to the
+             <see cref="P:RJCP.Core.Xml.XmlTreeNode.Nodes" /> property. The root node (this class) can have multiple definitions of what the
+             first element should be, but XML standards allow only a single element. That allows code to accommodate
+             multiple file formats by doing a single read.
+             </para><para>
+             As the XML is read, each <see cref="T:System.Xml.XmlNodeType" /> is interpreted and delegates are called, which can be used
+             to interpret the contents of the XML. The delegates are listed below. Each delegate gets the reference to the
+             <see cref="T:RJCP.Core.Xml.XmlTreeNode" /> being parsed, and an <see cref="T:RJCP.Core.Xml.XmlNodeEventArgs" /> object that contains the
+             reference to the <see cref="T:System.Xml.XmlReader" /> and its current state, as well as a user defined object which is kept
+             within the tree parsing.
+             </para><list type="bullet"><item><see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessElement" />: Executed when an element of the node is found in the tree. The
+             reader is at the <see cref="F:System.Xml.XmlNodeType.Element" />. It is possible to read the attributes of the element,
+             instantiate new objects and assign to the <see cref="P:RJCP.Core.Xml.XmlNodeEventArgs.UserObject" /> which will be given to
+             further delegates as the tree is parsed.
+             </item><item><see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessTextElement" />: Executed for the node when the <see cref="T:System.Xml.XmlReader" /> returns
+             the node of <see cref="F:System.Xml.XmlNodeType.Text" />. This can be used to read the content of the element, convert from
+             integers, by using <see cref="P:System.Xml.XmlNode.Value" /> from the <see cref="P:RJCP.Core.Xml.XmlNodeEventArgs.Reader" />.
+             </item><item><see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessEndElement" />: Always called just before the current node stack entry is exited,
+             i.e. when the end element is read ( <see cref="F:System.Xml.XmlNodeType.EndElement" />) or if the current node is empty (
+             <see cref="P:System.Xml.XmlReader.IsEmptyElement" />). This is where data structures for the read XML are usually appended
+             to the final value.
+             </item><item><see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessUnknownElement" />: Called when the reader is at the
+             <see cref="F:System.Xml.XmlNodeType.Element" />, but there is no node in the current <see cref="P:RJCP.Core.Xml.XmlTreeNode.Nodes" /> list
+             with a matching tag. If this delegate is not assigned, the tag is automatically skipped. If assigned, one must
+             read through the XML <see cref="T:System.Xml.XmlReader" /> manually, or call <see cref="M:System.Xml.XmlReader.Skip" /> to advance to the
+             next element to parse.
+             </item></list><para>
+             While parsing, the reader is compared against the current position in the stack. If there is a mismatch, an
+             <see cref="T:System.Xml.XmlException" /> will be raised. This prevents common programming errors when parsing XML, to ensure
+             that only XML files expected (in the absence of a validating schema file) are read. Any exceptions that occur
+             in any of the delegates are captured, and a new <see cref="T:System.Xml.XmlException" /> is rethrown with the original
+             exception as the <see cref="P:System.Exception.InnerException" />. The raised exception will provide the location in the
+             XML file where the error occurred, if the <see cref="T:System.Xml.XmlReader" /> supports this by implementing the
+             <see cref="T:System.Xml.IXmlLineInfo" /> interface.
+             </para></remarks>
+      <example>
+        <para>
+             As an example of reading the following XML snippet:
+             </para>
+             code might look like:
+             <code language="xml"><![CDATA[
+             <root>
+               <sub>Line1</sub>
+               <sub>Line2</sub>
+             </root>
+             ]]></code>
+             Then the code to read the XML and place it in a list, and assign that list when complete, could look like:
+             <code language="csharp"><![CDATA[
+             List<string> myData = null;
+            
+             // Describes an XML format that only has a single root node.
+             XmlTreeReader reader = new XmlTreeReader() {
+                 Nodes = {
+                     new XmlTreeNode("root") {
+                         ProcessElement = (n, e) => { e.UserObject = new List<string>(); },
+                         Nodes = {
+                             new XmlTreeNode("sub") {
+                                 ProcessTextElement = (n, e) => { ((List<string>)e.UserObject).Add(e.Text); },
+                             }
+                         }
+                         ProcessEndElement = (n, e) => { myData = (List<string>)e.UserObject; },
+                     }
+                 }
+             };
+             ]]></code></example>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.String)">
+      <summary>
+            Reads the XML file name given, using default reader settings.
+            </summary>
+      <param name="fileName">Name of the file to read.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="fileName" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="fileName" /> is an empty string, contains only whitespace , or contains one or more invalid
+            characters.
+            <para>- or -</para><paramref name="fileName" /> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.NotSupportedException">
+        <paramref name="fileName" /> refers to a non-file device,such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.IO.FileNotFoundException">The file cannot be found.</exception>
+      <exception cref="T:System.IO.IOException">An I/O error occurred.</exception>
+      <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+      <exception cref="T:System.IO.DirectoryNotFoundException">
+            THe path specified is invalid, such as being on an unmapped drive.
+            </exception>
+      <exception cref="T:System.UnauthorizedAccessException">
+            The access (read) requested is not permitted by the operating system for the specified
+            <paramref name="fileName" />.
+            </exception>
+      <exception cref="T:System.IO.PathTooLongException">
+            The specified path, filename or both exceed the system defined maximum length.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.String,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads the XML file name given, using default reader settings and a namespace mapping.
+            </summary>
+      <param name="fileName">Name of the file to read.</param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="fileName" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="fileName" /> is an empty string, contains only whitespace , or contains one or more invalid
+            characters.
+            <para>- or -</para><paramref name="fileName" /> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.NotSupportedException">
+        <paramref name="fileName" /> refers to a non-file device,such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.IO.FileNotFoundException">The file cannot be found.</exception>
+      <exception cref="T:System.IO.IOException">An I/O error occurred.</exception>
+      <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+      <exception cref="T:System.IO.DirectoryNotFoundException">
+            THe path specified is invalid, such as being on an unmapped drive.
+            </exception>
+      <exception cref="T:System.UnauthorizedAccessException">
+            The access (read) requested is not permitted by the operating system for the specified
+            <paramref name="fileName" />.
+            </exception>
+      <exception cref="T:System.IO.PathTooLongException">
+            The specified path, filename or both exceed the system defined maximum length.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.String,System.Xml.XmlReaderSettings)">
+      <summary>
+            Reads the specified file name.
+            </summary>
+      <param name="fileName">Name of the file to read.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="fileName" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="fileName" /> is an empty string, contains only whitespace , or contains one or more invalid
+            characters.
+            <para>- or -</para><paramref name="fileName" /> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.NotSupportedException">
+        <paramref name="fileName" /> refers to a non-file device,such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.IO.FileNotFoundException">The file cannot be found.</exception>
+      <exception cref="T:System.IO.IOException">An I/O error occurred.</exception>
+      <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+      <exception cref="T:System.IO.DirectoryNotFoundException">
+            THe path specified is invalid, such as being on an unmapped drive.
+            </exception>
+      <exception cref="T:System.UnauthorizedAccessException">
+            The access (read) requested is not permitted by the operating system for the specified
+            <paramref name="fileName" />.
+            </exception>
+      <exception cref="T:System.IO.PathTooLongException">
+            The specified path, filename or both exceed the system defined maximum length.
+            </exception>
+      <exception cref="T:System.InvalidOperationException">
+            The <paramref name="readerSettings" /> specifies a conformance level that is not consistent with the
+            conformance level of the underlying reader.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.String,System.Xml.XmlReaderSettings,RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Reads the specified file name.
+            </summary>
+      <param name="fileName">Name of the file to read.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="fileName" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="fileName" /> is an empty string, contains only whitespace , or contains one or more invalid
+            characters.
+            <para>- or -</para><paramref name="fileName" /> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.NotSupportedException">
+        <paramref name="fileName" /> refers to a non-file device,such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.IO.FileNotFoundException">The file cannot be found.</exception>
+      <exception cref="T:System.IO.IOException">An I/O error occurred.</exception>
+      <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+      <exception cref="T:System.IO.DirectoryNotFoundException">
+            THe path specified is invalid, such as being on an unmapped drive.
+            </exception>
+      <exception cref="T:System.UnauthorizedAccessException">
+            The access (read) requested is not permitted by the operating system for the specified
+            <paramref name="fileName" />.
+            </exception>
+      <exception cref="T:System.IO.PathTooLongException">
+            The specified path, filename or both exceed the system defined maximum length.
+            </exception>
+      <exception cref="T:System.InvalidOperationException">
+            The <paramref name="readerSettings" /> specifies a conformance level that is not consistent with the
+            conformance level of the underlying reader.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.String,RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Reads the specified file name.
+            </summary>
+      <param name="fileName">Name of the file to read.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="fileName" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="fileName" /> is an empty string, contains only whitespace , or contains one or more invalid
+            characters.
+            <para>- or -</para><paramref name="fileName" /> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.NotSupportedException">
+        <paramref name="fileName" /> refers to a non-file device,such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.IO.FileNotFoundException">The file cannot be found.</exception>
+      <exception cref="T:System.IO.IOException">An I/O error occurred.</exception>
+      <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+      <exception cref="T:System.IO.DirectoryNotFoundException">
+            THe path specified is invalid, such as being on an unmapped drive.
+            </exception>
+      <exception cref="T:System.UnauthorizedAccessException">
+            The access (read) requested is not permitted by the operating system for the specified
+            <paramref name="fileName" />.
+            </exception>
+      <exception cref="T:System.IO.PathTooLongException">
+            The specified path, filename or both exceed the system defined maximum length.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.String,System.Xml.XmlReaderSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads the specified file name with a namespace mapping.
+            </summary>
+      <param name="fileName">Name of the file to read.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="fileName" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="fileName" /> is an empty string, contains only whitespace , or contains one or more invalid
+            characters.
+            <para>- or -</para><paramref name="fileName" /> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.NotSupportedException">
+        <paramref name="fileName" /> refers to a non-file device,such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.IO.FileNotFoundException">The file cannot be found.</exception>
+      <exception cref="T:System.IO.IOException">An I/O error occurred.</exception>
+      <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+      <exception cref="T:System.IO.DirectoryNotFoundException">
+            THe path specified is invalid, such as being on an unmapped drive.
+            </exception>
+      <exception cref="T:System.UnauthorizedAccessException">
+            The access (read) requested is not permitted by the operating system for the specified
+            <paramref name="fileName" />.
+            </exception>
+      <exception cref="T:System.IO.PathTooLongException">
+            The specified path, filename or both exceed the system defined maximum length.
+            </exception>
+      <exception cref="T:System.InvalidOperationException">
+            The <paramref name="readerSettings" /> specifies a conformance level that is not consistent with the
+            conformance level of the underlying reader.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.String,RJCP.Core.Xml.XmlTreeSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads the specified file name with a namespace mapping.
+            </summary>
+      <param name="fileName">Name of the file to read.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="fileName" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="fileName" /> is an empty string, contains only whitespace , or contains one or more invalid
+            characters.
+            <para>- or -</para><paramref name="fileName" /> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.NotSupportedException">
+        <paramref name="fileName" /> refers to a non-file device,such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.IO.FileNotFoundException">The file cannot be found.</exception>
+      <exception cref="T:System.IO.IOException">An I/O error occurred.</exception>
+      <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+      <exception cref="T:System.IO.DirectoryNotFoundException">
+            THe path specified is invalid, such as being on an unmapped drive.
+            </exception>
+      <exception cref="T:System.UnauthorizedAccessException">
+            The access (read) requested is not permitted by the operating system for the specified
+            <paramref name="fileName" />.
+            </exception>
+      <exception cref="T:System.IO.PathTooLongException">
+            The specified path, filename or both exceed the system defined maximum length.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.String,System.Xml.XmlReaderSettings,RJCP.Core.Xml.XmlTreeSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads the specified file name with a namespace mapping.
+            </summary>
+      <param name="fileName">Name of the file to read.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="fileName" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="fileName" /> is an empty string, contains only whitespace , or contains one or more invalid
+            characters.
+            <para>- or -</para><paramref name="fileName" /> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.NotSupportedException">
+        <paramref name="fileName" /> refers to a non-file device,such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+      <exception cref="T:System.IO.FileNotFoundException">The file cannot be found.</exception>
+      <exception cref="T:System.IO.IOException">An I/O error occurred.</exception>
+      <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+      <exception cref="T:System.IO.DirectoryNotFoundException">
+            THe path specified is invalid, such as being on an unmapped drive.
+            </exception>
+      <exception cref="T:System.UnauthorizedAccessException">
+            The access (read) requested is not permitted by the operating system for the specified
+            <paramref name="fileName" />.
+            </exception>
+      <exception cref="T:System.IO.PathTooLongException">
+            The specified path, filename or both exceed the system defined maximum length.
+            </exception>
+      <exception cref="T:System.InvalidOperationException">
+            The <paramref name="readerSettings" /> specifies a conformance level that is not consistent with the
+            conformance level of the underlying reader.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.Stream)">
+      <summary>
+            Reads XML from the specified stream, using default reader settings.
+            </summary>
+      <param name="stream">The stream to read the XML from.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="stream" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.Stream,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML from the specified stream, using default reader settings and a namespace mapping.
+            </summary>
+      <param name="stream">The stream to read the XML from.</param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="stream" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.Stream,System.Xml.XmlReaderSettings)">
+      <summary>
+            Reads XML from the specified stream.
+            </summary>
+      <param name="stream">The stream to read the XML from.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="stream" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.InvalidOperationException">
+            The <paramref name="readerSettings" /> specifies a conformance level that is not consistent with the
+            conformance level of the underlying reader.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.Stream,RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Reads XML from the specified stream.
+            </summary>
+      <param name="stream">The stream to read the XML from.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="stream" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.Stream,System.Xml.XmlReaderSettings,RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Reads XML from the specified stream.
+            </summary>
+      <param name="stream">The stream to read the XML from.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="stream" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.InvalidOperationException">
+            The <paramref name="readerSettings" /> specifies a conformance level that is not consistent with the
+            conformance level of the underlying reader.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.Stream,System.Xml.XmlReaderSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML from the specified stream with a namespace mapping.
+            </summary>
+      <param name="stream">The stream to read the XML from.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="stream" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.InvalidOperationException">
+            The <paramref name="readerSettings" /> specifies a conformance level that is not consistent with the
+            conformance level of the underlying reader.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.Stream,RJCP.Core.Xml.XmlTreeSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML from the specified stream with a namespace mapping.
+            </summary>
+      <param name="stream">The stream to read the XML from.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="stream" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.Stream,System.Xml.XmlReaderSettings,RJCP.Core.Xml.XmlTreeSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML from the specified stream with a namespace mapping.
+            </summary>
+      <param name="stream">The stream to read the XML from.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="stream" /> is <see langword="null" />.</exception>
+      <exception cref="T:System.InvalidOperationException">
+            The <paramref name="readerSettings" /> specifies a conformance level that is not consistent with the
+            conformance level of the underlying reader.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.TextReader)">
+      <summary>
+            Reads XML from the specified <see cref="T:System.IO.TextReader" />, using default reader settings.
+            </summary>
+      <param name="textReader">The <see cref="T:System.IO.TextReader" /> to read the XML from.</param>
+      <remarks>
+            The <paramref name="textReader" /> will be automatically closed when this method returns (when the underlying
+            <see cref="T:System.Xml.XmlTextReader" /> is closed).
+            </remarks>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="textReader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.TextReader,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML from the specified <see cref="T:System.IO.TextReader" />, using default reader settings and a namespace
+            mapping.
+            </summary>
+      <param name="textReader">The <see cref="T:System.IO.TextReader" /> to read the XML from.</param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <remarks>
+            The <paramref name="textReader" /> will be automatically closed when this method returns (when the underlying
+            <see cref="T:System.Xml.XmlTextReader" /> is closed).
+            </remarks>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="textReader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.TextReader,System.Xml.XmlReaderSettings)">
+      <summary>
+            Reads XML from the specified <see cref="T:System.IO.TextReader" />.
+            </summary>
+      <param name="textReader">The <see cref="T:System.IO.TextReader" /> to read the XML from.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <remarks>
+            The <paramref name="textReader" /> will be automatically closed when this method returns (when the
+            underlying <see cref="T:System.Xml.XmlTextReader" /> is closed).
+            </remarks>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="textReader" /> is <see langword="null" />.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.TextReader,RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Reads XML from the specified <see cref="T:System.IO.TextReader" />.
+            </summary>
+      <param name="textReader">The <see cref="T:System.IO.TextReader" /> to read the XML from.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <remarks>
+            The <paramref name="textReader" /> will be automatically closed when this method returns (when the
+            underlying <see cref="T:System.Xml.XmlTextReader" /> is closed).
+            </remarks>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="textReader" /> is <see langword="null" />.
+            </exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.TextReader,System.Xml.XmlReaderSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML from the specified <see cref="T:System.IO.TextReader" /> and a namespace mapping.
+            </summary>
+      <param name="textReader">The <see cref="T:System.IO.TextReader" /> to read the XML from.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <remarks>
+            The <paramref name="textReader" /> will be automatically closed when this method returns (when the underlying
+            <see cref="T:System.Xml.XmlTextReader" /> is closed).
+            </remarks>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="textReader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.TextReader,RJCP.Core.Xml.XmlTreeSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML from the specified <see cref="T:System.IO.TextReader" /> and a namespace mapping.
+            </summary>
+      <param name="textReader">The <see cref="T:System.IO.TextReader" /> to read the XML from.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <remarks>
+            The <paramref name="textReader" /> will be automatically closed when this method returns (when the underlying
+            <see cref="T:System.Xml.XmlTextReader" /> is closed).
+            </remarks>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="textReader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.TextReader,System.Xml.XmlReaderSettings,RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Reads XML from the specified <see cref="T:System.IO.TextReader" /> and a namespace mapping.
+            </summary>
+      <param name="textReader">The <see cref="T:System.IO.TextReader" /> to read the XML from.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <remarks>
+            The <paramref name="textReader" /> will be automatically closed when this method returns (when the underlying
+            <see cref="T:System.Xml.XmlTextReader" /> is closed).
+            </remarks>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="textReader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.IO.TextReader,System.Xml.XmlReaderSettings,RJCP.Core.Xml.XmlTreeSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML from the specified <see cref="T:System.IO.TextReader" /> and a namespace mapping.
+            </summary>
+      <param name="textReader">The <see cref="T:System.IO.TextReader" /> to read the XML from.</param>
+      <param name="readerSettings">The XML reader settings to use.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <remarks>
+            The <paramref name="textReader" /> will be automatically closed when this method returns (when the underlying
+            <see cref="T:System.Xml.XmlTextReader" /> is closed).
+            </remarks>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="textReader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.Xml.XmlReader)">
+      <summary>
+            Reads XML using the given reader.
+            </summary>
+      <param name="reader">The XML reader.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="reader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.Xml.XmlReader,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML using the given reader and a namespace mapping.
+            </summary>
+      <param name="reader">The XML reader.</param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="reader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.Xml.XmlReader,RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Reads XML using the given reader and a namespace mapping.
+            </summary>
+      <param name="reader">The XML reader.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="reader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.Xml.XmlReader,RJCP.Core.Xml.XmlTreeSettings,System.Collections.Generic.IDictionary{System.String,System.String})">
+      <summary>
+            Reads XML using the given reader and a namespace mapping.
+            </summary>
+      <param name="reader">The XML reader.</param>
+      <param name="treeSettings">
+            Extra settings controlling the behavior of the <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </param>
+      <param name="xmlns">The namespace mapping. The key is the prefix, the value is the URI namespace.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="reader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.Xml.XmlReader,System.Xml.XmlNamespaceManager)">
+      <summary>
+            Reads XML using the given reader and a namespace mapping.
+            </summary>
+      <param name="reader">The XML reader.</param>
+      <param name="xmlnsmgr">The namespace mapping.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="reader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeReader.Read(System.Xml.XmlReader,System.Xml.XmlNamespaceManager,RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Reads XML using the given reader and a namespace mapping.
+            </summary>
+      <param name="reader">The XML reader.</param>
+      <param name="xmlnsmgr">The namespace mapping.</param>
+      <param name="treeSettings">Settings on how the reader should behave.</param>
+      <exception cref="T:System.Xml.XmlException">
+            An error occurred when reading the XML file, either the file is corrupted, a delegate raised an exception,
+            or there was a mismatch when parsing the tree.
+            </exception>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="reader" /> is <see langword="null" />.</exception>
+    </member>
+    <member name="T:RJCP.Core.Xml.XmlTreeSettings">
+      <summary>
+            Settings for modifying behavior of reading with <see cref="T:RJCP.Core.Xml.XmlTreeReader" />.
+            </summary>
+      <remarks>
+            The settings provided is applicable for reading the tree.
+            </remarks>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeSettings.#ctor">
+      <summary>
+            Initializes a new instance of the <see cref="T:RJCP.Core.Xml.XmlTreeSettings" /> class with default settings.
+            </summary>
+    </member>
+    <member name="M:RJCP.Core.Xml.XmlTreeSettings.#ctor(RJCP.Core.Xml.XmlTreeSettings)">
+      <summary>
+            Initializes a new instance of the <see cref="T:RJCP.Core.Xml.XmlTreeSettings" /> class.
+            </summary>
+      <param name="settings">The settings to copy from.</param>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeSettings.ThrowOnUnknownElement">
+      <summary>
+            Configure if an exception should be thrown if an unknown element is parsed.
+            </summary>
+      <value>
+            Set to <see langword="true" /> if an <see cref="T:System.Xml.XmlException" /> should be raised if an unknown
+            element is found and the <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessUnknownElement" /> is not defined. Set to
+            <see langword="false" /> for default behavior where the element is ignored.
+            </value>
+    </member>
+    <member name="P:RJCP.Core.Xml.XmlTreeSettings.ThrowOnUnhandledText">
+      <summary>
+            Configure if an exception should be thrown if a text element is parsed and not handled.
+            </summary>
+      <value>
+            Set to <see langword="true" /> if an <see cref="T:System.Xml.XmlException" /> should be raised if a node has a text
+            element and there is no <see cref="P:RJCP.Core.Xml.XmlTreeNode.ProcessTextElement" /> handler defined. Set to
+            <see langword="false" /> to ignore the text element which is default behavior.
+            </value>
+    </member>
+    <member name="N:RJCP.CodeQuality">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.CodeQuality.Config">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.CodeQuality.IO">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.CodeQuality.NUnitExtensions">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.CodeQuality.NUnitExtensions.Trace">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Collections">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Collections.Generic">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Collections.Specialized">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.CommandLine">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.CommandLine.Parse">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Environment">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Environment.Version">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Environment.Version.NetFx">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Environment.Version.NetFx.Runtime">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Terminal">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Terminal.Log">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Text">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Core.Xml">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Config.CrashReporter">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.CpuId">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.CpuId.Intel">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Crash">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Crash.Export">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Crash.Export.Xml">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Constraints">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Decoder">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt.ArgEncoder">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt.Args">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt.Control">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt.ControlArgs">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt.ControlEncoder">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt.NonVerbose">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt.NonVerbose.Fibex">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Dlt.Verbose">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Log.Encoder">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Logging">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Trace">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Watchdog">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Diagnostics.Watchdog.Timer">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.Buffer">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.Buffer.Memory">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.DeviceMgr">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.Files.Exe">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.FileSystem">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.Ports">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.Ports.Serial">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.Storage">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.Storage.Win32">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.IO.Timer">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Runtime.CompilerServices">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Threading.Process">
+      <summary> </summary>
+    </member>
+    <member name="N:RJCP.Threading.Tasks">
+      <summary> </summary>
+    </member>
+    <member name="N:System">
+      <summary> </summary>
+    </member>
+    <member name="N:System.Diagnostics.CodeAnalysis">
+      <summary> </summary>
+    </member>
+    <member name="N:System.Runtime.CompilerServices">
+      <summary> </summary>
+    </member>
+    <member name="N:System.Runtime.Versioning">
+      <summary> </summary>
+    </member>
+  </members>
+</doc>

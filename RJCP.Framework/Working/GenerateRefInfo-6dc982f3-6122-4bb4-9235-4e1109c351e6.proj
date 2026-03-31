@@ -1,0 +1,67 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Generate" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Sandcastle Tools MSBuild Tasks.  https://GitHub.com/EWSoftware/SHFB -->
+  <PropertyGroup>
+    <SHFBTaskFolder Condition=" '$(MSBuildRuntimeType)' != 'Core' ">net472\</SHFBTaskFolder>
+    <SHFBTaskFolder Condition=" '$(MSBuildRuntimeType)' == 'Core' ">net8.0\</SHFBTaskFolder>
+  </PropertyGroup>
+  <UsingTask TaskName="Sandcastle.Tools.MSBuild.MRefBuilder" AssemblyFile="C:\Program Files (x86)\EWSoftware\Sandcastle Help File Builder\$(SHFBTaskFolder)MRefBuilder.dll" />
+  <!-- Task properties -->
+  <PropertyGroup>
+    <TargetFrameworkIdentifier>.NETFramework</TargetFrameworkIdentifier>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <WorkingFolder>C:\Users\jcurl\Documents\Programming\rjcp.base\distribute\release\Help\Working\</WorkingFolder>
+    <ReferencePath Condition=" '$(ReferencePath)' == '' ">
+    </ReferencePath>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+    <UseTargetPlatformAsNuGetTargetMoniker>false</UseTargetPlatformAsNuGetTargetMoniker>
+  </PropertyGroup>
+  <!-- The common targets require OutputPath to be valid -->
+  <PropertyGroup>
+    <OutputPath>.\</OutputPath>
+  </PropertyGroup>
+  <!-- Import the common targets -->
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets" />
+  <!-- This defines the dependencies for the Generate target -->
+  <PropertyGroup>
+    <GenerateDependsOn>
+			ResolveReferences;
+			BeforeGenerateRefInfo;
+			GenerateRefInfo;
+			AfterGenerateRefInfo
+		</GenerateDependsOn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\bufferio\BufferIO\bin\Release\net10.0\RJCP.IO.Buffer.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\commandline\code\bin\Release\net10.0\RJCP.Core.CommandLine.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\cpuid\CpuId\bin\Release\net10.0\RJCP.Diagnostics.CpuId.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\crashreporter\CrashReporter\bin\Release\net10.0\RJCP.Diagnostics.CrashReporter.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\datastructures\Datastructures\bin\Release\net10.0\RJCP.Core.Datastructures.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\devicemgr\DeviceMgr\bin\Release\net10.0\RJCP.IO.Device.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\environment\EnvironmentVersion\bin\Release\net10.0\RJCP.Core.Environment.Version.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\environment\Environment\bin\Release\net10.0\RJCP.Core.Environment.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\environment\SysCompat\bin\Release\net10.0\RJCP.Core.SysCompat.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\log\TraceReader.Core\TraceReader\bin\Release\net10.0\RJCP.Diagnostics.Log.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\log\TraceReader.Dlt\DltTraceReader\bin\Release\net10.0\RJCP.Diagnostics.Log.Dlt.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\nunitextensions\CodeQuality\bin\Release\net10.0\RJCP.CodeQuality.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\path\code\bin\Release\net10.0\RJCP.IO.Path.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\serialportstream\code\bin\Release\net10.0\RJCP.SerialPortStream.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\serialportstream\test\SerialPortStream.Virtual\bin\Release\net10.0\RJCP.SerialPortStream.Virtual.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\textutils\code\bin\Release\net10.0\RJCP.Core.Text.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\thread\code\bin\Release\net10.0\RJCP.Threading.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\trace\Trace\bin\Release\net10.0\RJCP.Diagnostics.Trace.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\volumedevinfo\VolumeDeviceInfo\bin\Release\net10.0\RJCP.IO.VolumeDeviceInfo.dll" />
+    <Assembly Include="C:\Users\jcurl\Documents\Programming\rjcp.base\framework\xml\Xml\bin\Release\net10.0\RJCP.Core.Xml.dll" />
+  </ItemGroup>
+  <Target Name="Generate" DependsOnTargets="$(GenerateDependsOn)" />
+  <!-- The Generate Ref Info target -->
+  <Target Name="GenerateRefInfo">
+    <!-- Run MRefBuilder.  Reference build items are added to this template by the build process.  The
+				 ResolveReferences dependency target will resolve them to absolute paths that can be passed to
+				 MRefBuilder using the /dep command line option.  Assembly build items are added by the build
+				 process to define the assemblies to reflect. -->
+    <Sandcastle.Tools.MSBuild.MRefBuilder WorkingFolder="$(WorkingFolder)" ConfigurationFile="MRefBuilder.config" ReflectionFilename="reflection.org" Assemblies="@(Assembly)" References="@(ReferencePath)" />
+  </Target>
+  <!-- The following targets may be overridden or replaced to perform additional processing. -->
+  <Target Name="BeforeGenerateRefInfo" />
+  <Target Name="AfterGenerateRefInfo" />
+</Project>

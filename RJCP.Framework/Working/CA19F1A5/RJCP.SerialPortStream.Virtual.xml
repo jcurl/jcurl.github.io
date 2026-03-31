@@ -1,0 +1,558 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RJCP.SerialPortStream.Virtual</name>
+    </assembly>
+    <members>
+        <member name="T:RJCP.IO.Ports.Serial.IVirtualSerialBuffer">
+            <summary>
+            Interface to access serial buffers from <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/> in a safe way.
+            </summary>
+        </member>
+        <member name="E:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.WriteEvent">
+            <summary>
+            Occurs when the user requests to write data to the serial port.
+            </summary>
+            <remarks>
+            Use this event for getting notified of a write event, instead of
+            <see cref="T:System.Buffer"/><see cref="E:RJCP.IO.Ports.Serial.ISerialWriteBuffer.WriteEvent"/>, which can only be registered after a call
+            to <see cref="M:RJCP.IO.Ports.Serial.INativeSerial.StartMonitor"/> (that would otherwise be impractical).
+            </remarks>
+        </member>
+        <member name="E:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.ReadEvent">
+            <summary>
+            Occurs when the user has read data from the serial port.
+            </summary>
+            <remarks>
+            Use this event for getting notified when the user has read from the pending read buffers, instead of
+            <see cref="T:System.Buffer"/><see cref="E:RJCP.IO.Ports.Serial.ISerialReadBuffer.ReadEvent"/>, which can only be registered after a call to
+            <see cref="M:RJCP.IO.Ports.Serial.INativeSerial.StartMonitor"/> (that would otherwise be impractical).
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.ReadSentData(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Gets the data from the serial port.
+            </summary>
+            <param name="buffer">The buffer to get what the user write to send to the low level interfaces.</param>
+            <param name="offset">The offset into <paramref name="buffer"/>.</param>
+            <param name="count">The number of bytes to copy from <paramref name="buffer"/>.</param>
+            <returns>The actual number of bytes copied.</returns>
+            <remarks>
+            Use this method for getting data that is to be sent.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.WriteReceivedData(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Simulates data received by the serial port, allowing the stream to read data.
+            </summary>
+            <param name="buffer">The buffer containing the data that was received by the low level interfaces.</param>
+            <param name="offset">The offset into <paramref name="buffer"/>.</param>
+            <param name="count">The number of bytes to copy from <paramref name="buffer"/>.</param>
+            <returns>The actual number of bytes copied.</returns>
+            <remarks>
+            Use this method for simulating received data.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.SentDataLength">
+            <summary>
+            Gets the length of data that the user has sent to the serial port, that the virtual implementation can read.
+            </summary>
+            <value>
+            The amount of data available to read, useful when calling with <see cref="M:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.ReadSentData(System.Byte[],System.Int32,System.Int32)"/>.
+            </value>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.SentDataFree">
+            <summary>
+            Gets the amount of free space remaining that the user can still send.
+            </summary>
+            <value>
+            The amount of free space remaining that the user can still send, useful with
+            <see cref="M:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.ReadSentData(System.Byte[],System.Int32,System.Int32)"/>.
+            </value>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.ReceivedDataLength">
+            <summary>
+            Gets the amount of data available in the buffer that can be read.
+            </summary>
+            <value>
+            The amount of data that can be read from the user after a call to
+            <see cref="M:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.WriteReceivedData(System.Byte[],System.Int32,System.Int32)"/>.
+            </value>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.ReceivedDataFree">
+            <summary>
+            Gets the amount of bytes free in the read buffer.
+            </summary>
+            <value>The amount of bytes free in the read buffer.</value>
+            <remarks>
+            This method defines the number of bytes that can be written with a call to
+            <see cref="M:RJCP.IO.Ports.Serial.IVirtualSerialBuffer.WriteReceivedData(System.Byte[],System.Int32,System.Int32)"/>.
+            </remarks>
+        </member>
+        <member name="T:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer">
+            <summary>
+            Read buffer management for the <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/> implementation.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.#ctor(System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer"/> class.
+            </summary>
+            <param name="length">The size of the buffer to allocate.</param>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.WriteReceivedData(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Append data into the buffer that the user can read from.
+            </summary>
+            <param name="buffer">The buffer containing the data that was received by the low level interfaces.</param>
+            <param name="offset">The offset into <paramref name="buffer"/>.</param>
+            <param name="count">The number of bytes to copy from <paramref name="buffer"/>.</param>
+            <returns>The actual number of bytes copied.</returns>
+        </member>
+        <member name="E:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.DataReceived">
+            <summary>
+            Occurs when data is received, immediately when a write occurs with
+            <see cref="M:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.WriteReceivedData(System.Byte[],System.Int32,System.Int32)"/>.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.OnDataReceived(System.Object,RJCP.IO.Ports.SerialDataReceivedEventArgs)">
+            <summary>
+            Handles the <see cref="E:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.DataReceived" /> event.
+            </summary>
+            <param name="sender">The sender.</param>
+            <param name="args">The <see cref="T:RJCP.IO.Ports.SerialDataReceivedEventArgs"/> instance containing the event data.</param>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.ReceivedDataLength">
+            <summary>
+            Gets the amount of data available in the buffer that can be read.
+            </summary>
+            <value>
+            The amount of data that can be read from the user after a call to
+            <see cref="M:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.WriteReceivedData(System.Byte[],System.Int32,System.Int32)"/>.
+            </value>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.ReceivedDataFree">
+            <summary>
+            Gets the amount of bytes free in the read buffer.
+            </summary>
+            <value>The amount of bytes free in the read buffer.</value>
+            <remarks>
+            This method defines the number of bytes that can be written with a call to
+            <see cref="M:RJCP.IO.Ports.Serial.VirtualSerialReadBuffer.WriteReceivedData(System.Byte[],System.Int32,System.Int32)"/>.
+            </remarks>
+        </member>
+        <member name="T:RJCP.IO.Ports.Serial.VirtualSerialWriteBuffer">
+            <summary>
+            Write buffer management for the <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/> implementation.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualSerialWriteBuffer.#ctor(System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RJCP.IO.Ports.Serial.VirtualSerialWriteBuffer"/> class.
+            </summary>
+            <param name="length">The size of the buffer to allocate.</param>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualSerialWriteBuffer.ReadSentData(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Read and consume data into the buffer that the user wrote to.
+            </summary>
+            <param name="buffer">The buffer to get what the user write to send to the low level interfaces.</param>
+            <param name="offset">The offset into <paramref name="buffer" />.</param>
+            <param name="count">The number of bytes to copy from <paramref name="buffer" />.</param>
+            <returns>The actual number of bytes copied.</returns>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualSerialWriteBuffer.SentDataLength">
+            <summary>
+            Gets the length of data that the user has sent to the serial port, that the virtual implementation can read.
+            </summary>
+            <value>
+            The amount of data available to read, useful when calling with <see cref="M:RJCP.IO.Ports.Serial.VirtualSerialWriteBuffer.ReadSentData(System.Byte[],System.Int32,System.Int32)"/>.
+            </value>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualSerialWriteBuffer.SentDataFree">
+            <summary>
+            Gets the amount of free space remaining that the user can still send.
+            </summary>
+            <value>
+            The amount of free space remaining that the user can still send, useful with
+            <see cref="M:RJCP.IO.Ports.Serial.VirtualSerialWriteBuffer.ReadSentData(System.Byte[],System.Int32,System.Int32)"/>.
+            </value>
+        </member>
+        <member name="T:RJCP.IO.Ports.Serial.VirtualNativeSerial">
+            <summary>
+            The <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/> exposes buffers to simulate a serial port.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/> class.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.Version">
+            <summary>
+            Gets the version of the implementation in use.
+            </summary>
+            <value>The version of the implementation in use.</value>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.PortName">
+            <summary>
+            Gets or sets the port device path.
+            </summary>
+            <value>The port device path.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.InvalidOperationException">Port already open.</exception>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.GetPortNames">
+            <summary>
+            Gets an array of serial port names.
+            </summary>
+            <returns>An array of serial port names.</returns>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.GetPortDescriptions">
+            <summary>
+            Gets an array of serial port names and descriptions.
+            </summary>
+            <remarks>
+            Get the ports available, and their descriptions, for the current serial port implementation. On Windows,
+            this uses the Windows Management Interface to obtain its information. Therefore, the list may be different
+            to the list obtained using the <see cref="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.GetPortNames"/>.
+            </remarks>
+            <returns>An array of serial ports.</returns>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.BaudRate">
+            <summary>
+            Gets or sets the baud rate.
+            </summary>
+            <value>The baud rate.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.ArgumentOutOfRangeException">Baud rate must be positive.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.DataBits">
+            <summary>
+            Gets or sets the data bits.
+            </summary>
+            <value>The data bits.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.ArgumentOutOfRangeException">May only be 5, 6, 7, 8 or 16.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.Parity">
+            <summary>
+            Gets or sets the parity.
+            </summary>
+            <value>The parity.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.ArgumentOutOfRangeException">Unknown value for Parity.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.StopBits">
+            <summary>
+            Gets or sets the stop bits.
+            </summary>
+            <value>The stop bits.</value>
+            <exception cref="T:System.ArgumentOutOfRangeException">Unknown value for Stop Bits.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.DiscardNull">
+            <summary>
+            Gets or sets a value if null bytes should be discarded or not.
+            </summary>
+            <value><see langword="true"/> if null bytes should be discarded; otherwise, <see langword="false"/>.</value>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.ParityReplace">
+            <summary>
+            Gets or sets the parity replace byte.
+            </summary>
+            <value>The byte to use on parity errors.</value>
+            <exception cref="T:System.ArgumentOutOfRangeException">Must be a byte value from 0 to 255.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.TxContinueOnXOff">
+            <summary>
+            Gets or sets a value indicating whether transmission should still be sent when the input buffer is full and
+            if the XOff character has been sent.
+            </summary>
+            <value>
+            <see langword="true"/> if transmission should continue after the input buffer is within
+            <see cref="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.XOffLimit"/> bytes of being full and the driver has sent the XOff character; otherwise,
+            <see langword="false"/> that transmission should stop and only continue when the input buffer is within
+            <see cref="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.XOnLimit"/> bytes of being empty and the driver has sent the XOn character.
+            </value>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.XOffLimit">
+            <summary>
+            Gets or sets the XOff limit input when the XOff character should be sent.
+            </summary>
+            <value>The XOff buffer limit.</value>
+            <exception cref="T:System.ArgumentOutOfRangeException">XOffLimit must be positive.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.XOnLimit">
+            <summary>
+            Gets or sets the XOn limit when the input buffer is below when the XOn character should be sent.
+            </summary>
+            <value>The XOn buffer limit.</value>
+            <exception cref="T:System.ArgumentOutOfRangeException">XOnLimit must be positive.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.BreakState">
+            <summary>
+            Gets or sets the break state of the serial port.
+            </summary>
+            <value><see langword="true"/> if in the break state; otherwise, <see langword="false"/>.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.InvalidOperationException">Port not open.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.DriverInQueue">
+            <summary>
+            Gets or sets the driver input queue size.
+            </summary>
+            <value>The driver input queue size.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.ArgumentOutOfRangeException">value must be a positive integer.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.DriverOutQueue">
+            <summary>
+            Gets or sets the driver output queue size.
+            </summary>
+            <value>The driver output queue size.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.ArgumentOutOfRangeException">value must be a positive integer.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.BytesToRead">
+            <summary>
+            Gets the number of bytes in the driver queue still to be read.
+            </summary>
+            <value>The bytes to read.</value>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.BytesToWrite">
+            <summary>
+            Gets the number of bytes in the output buffer of the driver still to write (not any managed buffers).
+            </summary>
+            <value>
+            The number of bytes in the driver queue for writing. If this value is not supported, zero is returned.
+            </value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.CDHolding">
+            <summary>
+            Gets the state of the Carrier Detect pin on the serial port.
+            </summary>
+            <value><see langword="true"/> if carrier detect pin is active; otherwise, <see langword="false"/>.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <remarks>Setting this property results in the <see cref="E:RJCP.IO.Ports.Serial.VirtualNativeSerial.PinChanged"/> event being raised.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.CtsHolding">
+            <summary>
+            Gets the state of the Clear To Send pin on the serial port.
+            </summary>
+            <value><see langword="true"/> if the clear to send pin is active; otherwise, <see langword="false"/>.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <remarks>Setting this property results in the <see cref="E:RJCP.IO.Ports.Serial.VirtualNativeSerial.PinChanged"/> event being raised.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.DsrHolding">
+            <summary>
+            Gets the state of the Data Set Ready pin on the serial port.
+            </summary>
+            <value><see langword="true"/> if data set ready pin is active; otherwise, <see langword="false"/>.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <remarks>Setting this property results in the <see cref="E:RJCP.IO.Ports.Serial.VirtualNativeSerial.PinChanged"/> event being raised.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.RingHolding">
+            <summary>
+            Gets the state of the Ring Indicator pin on the serial port.
+            </summary>
+            <value><see langword="true"/> if ring indicator state is active; otherwise, <see langword="false"/>.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <remarks>Setting this property results in the <see cref="E:RJCP.IO.Ports.Serial.VirtualNativeSerial.PinChanged"/> event being raised.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.DtrEnable">
+            <summary>
+            Gets or sets the Data Terminal Ready pin of the serial port.
+            </summary>
+            <value><see langword="true"/> if data terminal pin is active; otherwise, <see langword="false"/>.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.RtsEnable">
+            <summary>
+            Gets or sets the Request To Send pin of the serial port.
+            </summary>
+            <value><see langword="true"/> if RTS is enabled; otherwise, <see langword="false"/>.</value>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.Handshake">
+            <summary>
+            Gets or sets the handshake to use on the serial port.
+            </summary>
+            <value>The handshake mode to use on the serial port.</value>
+            <exception cref="T:System.ArgumentOutOfRangeException">Unknown value for Handshake.</exception>
+            <remarks>This property has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.IsOpen">
+            <summary>
+            Gets a value indicating whether the serial port has been opened.
+            </summary>
+            <value><see langword="true"/> if this instance is open; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.DiscardInBuffer">
+            <summary>
+            Discards the input queue buffer of the driver.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.InvalidOperationException">Port not open.</exception>
+            <remarks>This method has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.DiscardOutBuffer">
+            <summary>
+            Discards the output queue buffer of the driver.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.InvalidOperationException">Port not open.</exception>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.GetPortSettings">
+            <summary>
+            Gets the port settings and updates the properties of the object.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.InvalidOperationException">Port not open.</exception>
+            <remarks>This method has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.SetPortSettings">
+            <summary>
+            Writes the settings of the serial port as set in this object.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.InvalidOperationException">Port not open.</exception>
+            <remarks>This method has no effect for <see cref="T:RJCP.IO.Ports.Serial.VirtualNativeSerial"/>.</remarks>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.Open">
+            <summary>
+            Opens the serial port specified by <see cref="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.PortName"/>.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <exception cref="T:System.InvalidOperationException">
+            Port must first be set;
+            <para>- or -</para>
+            Serial Port currently open.
+            </exception>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.Close">
+            <summary>
+            Closes the serial port.
+            </summary>
+            <exception cref="T:System.ObjectDisposedException"/>
+            <remarks>
+            Closing the serial port invalidates actions that can be done to the serial port, but it does not prevent the
+            serial port from being reopened
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.Buffer">
+            <summary>
+            Gets the buffer that is used for reading and writing to the serial port.
+            </summary>
+            <value>The buffer used for reading and writing to the serial port.</value>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.StartMonitor">
+            <summary>
+            Start the monitor thread, that will watch over the serial port.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.StopMonitor">
+            <summary>
+            Stops the monitor thread, as if an error occurred (e.g. the device was removed).
+            </summary>
+            <remarks>
+            Stopping the monitor thread, as opposed to calling <see cref="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.Close"/>, will eventually indicate an error
+            when reading from the stream, as the device remains open, but is not running. Calling <see cref="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.Close"/>
+            should not be done except by the <see cref="T:RJCP.IO.Ports.SerialPortStream"/> itself.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.IsRunning">
+            <summary>
+            Gets a value indicating whether the thread for monitoring the serial port is running.
+            </summary>
+            <value><see langword="true"/> if this instance is running; otherwise, <see langword="false"/>.</value>
+            <remarks>
+            This property differs slightly from <see cref="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.IsOpen"/>, as this returns status if the monitoring thread
+            for reading/writing data is actually running. If the thread is not running for whatever reason, we can
+            expect no data updates in the buffer provided to <see cref="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.StartMonitor"/>.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.VirtualBuffer">
+            <summary>
+            Provides access to methods for manipulating the <see cref="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.Buffer"/> in a safe way.
+            </summary>
+            <value>The virtual buffer.</value>
+            <remarks>
+            Use the methods exposed by this property to access low level buffer API for knowing when the user wrote to
+            the stream, and to post results that the user can read from the stream.
+            </remarks>
+        </member>
+        <member name="E:RJCP.IO.Ports.Serial.VirtualNativeSerial.DataReceived">
+            <summary>
+            Occurs when data is received, or the EOF character is detected by the driver.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.OnDataReceived(System.Object,RJCP.IO.Ports.SerialDataReceivedEventArgs)">
+            <summary>
+            Called when data is received, or the EOF character is detected by the driver.
+            </summary>
+            <param name="sender">The sender.</param>
+            <param name="args">The <see cref="T:RJCP.IO.Ports.SerialDataReceivedEventArgs"/> instance containing the event data.</param>
+        </member>
+        <member name="E:RJCP.IO.Ports.Serial.VirtualNativeSerial.ErrorReceived">
+            <summary>
+            Occurs when an error condition is detected.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.OnCommError(System.Object,RJCP.IO.Ports.SerialErrorReceivedEventArgs)">
+            <summary>
+            Called when an error condition is detected.
+            </summary>
+            <param name="sender">The sender.</param>
+            <param name="args">The <see cref="T:RJCP.IO.Ports.SerialErrorReceivedEventArgs"/> instance containing the event data.</param>
+        </member>
+        <member name="E:RJCP.IO.Ports.Serial.VirtualNativeSerial.PinChanged">
+            <summary>
+            Occurs when modem pin changes are detected.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.OnPinChanged(System.Object,RJCP.IO.Ports.SerialPinChangedEventArgs)">
+            <summary>
+            Called when modem pin changes are detected.
+            </summary>
+            <param name="sender">The sender.</param>
+            <param name="args">The <see cref="T:RJCP.IO.Ports.SerialPinChangedEventArgs"/> instance containing the event data.</param>
+        </member>
+        <member name="P:RJCP.IO.Ports.Serial.VirtualNativeSerial.IsDisposed">
+            <summary>
+            Gets a value indicating whether this instance is disposed.
+            </summary>
+            <value>Is <see langword="true"/> if this instance is disposed; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.Dispose">
+            <summary>
+            Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Ports.Serial.VirtualNativeSerial.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources.
+            </summary>
+            <param name="disposing">
+            <see langword="true"/> to release both managed and unmanaged resources; <see langword="false"/> to release
+            only unmanaged resources.
+            </param>
+        </member>
+    </members>
+</doc>

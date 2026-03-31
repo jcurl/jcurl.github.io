@@ -1,0 +1,3629 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RJCP.IO.Path</name>
+    </assembly>
+    <members>
+        <member name="T:RJCP.IO.FileSystem.MonoUnixExtended">
+            <summary>
+            Extended information obtained from Mono.
+            </summary>
+            <remarks>
+            The parameters that make up <see cref="M:RJCP.IO.FileSystemNodeInfo.GetHashCode"/> for testing equality of two files
+            are:
+            <list type="bullet">
+            <item><see cref="P:RJCP.IO.FileSystem.MonoUnixExtended.Device"/>;</item>
+            <item><see cref="P:RJCP.IO.FileSystem.MonoUnixExtended.DeviceType"/>; and</item>
+            <item><see cref="P:RJCP.IO.FileSystem.MonoUnixExtended.Inode"/>.</item>
+            </list>
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.MonoUnixExtended.Device">
+            <summary>
+            Gets the identifier of device on which this file resides, equivalent to <c>st_dev</c>.
+            </summary>
+            <value>The identifier of device on which this file resides.</value>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.MonoUnixExtended.DeviceType">
+            <summary>
+            Gets the Device identifier (if special file), equivalent to <c>st_rdev</c>.
+            </summary>
+            <value>The device identifier (if special file).</value>
+            <remarks>
+            On Linux, this contains the major and minor number of the node, usually created with <c>mknod</c>.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.MonoUnixExtended.Inode">
+            <summary>
+            Gets the inode number on the file system.
+            </summary>
+            <value>The inode number on the file system.</value>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.MonoUnixExtended.Mode">
+            <summary>
+            Gets the mode for the file, equivalent to <c>st_mod</c>.
+            </summary>
+            <value>The mode for the file.</value>
+            <remarks>
+            This bit field provides the following information:
+            <list type="bullet">
+            <item>S_ISREG - A regular file;</item>
+            <item>S_ISDIR - A directory;</item>
+            <item>S_ISCHR - A character device;</item>
+            <item>S_ISBLK - A block device;</item>
+            <item>S_ISFIFO - A named pipe;</item>
+            <item>S_ISLNK - A symbolic link;</item>
+            <item>S_ISSOCK - A socket.</item>
+            </list>
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.MonoUnixExtended.UserId">
+            <summary>
+            Gets the user identifier for the file.
+            </summary>
+            <value>The user identifier for the file.</value>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.MonoUnixExtended.GroupId">
+            <summary>
+            Gets the group identifier for the file.
+            </summary>
+            <value>The group identifier for the file.</value>
+        </member>
+        <member name="T:RJCP.IO.FileSystem.Win32Extended">
+            <summary>
+            Extended information from the Windows File System Driver.
+            </summary>
+            <remarks>
+            The parameters that make up <see cref="M:RJCP.IO.FileSystemNodeInfo.GetHashCode"/> for testing equality of two files
+            are:
+            <list type="bullet">
+            <item><see cref="P:RJCP.IO.FileSystem.Win32Extended.VolumeSerialNumber"/>;</item>
+            <item><see cref="P:RJCP.IO.FileSystem.Win32Extended.FileIdHigh"/>; and</item>
+            <item><see cref="P:RJCP.IO.FileSystem.Win32Extended.FileIdLow"/>.</item>
+            </list>
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.Win32Extended.VolumeSerialNumber">
+            <summary>
+            Gets the volume serial number where the file resides.
+            </summary>
+            <value>The volume serial number where the file resides.</value>
+            <remarks>
+            Windows Vista and later provides extended information.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.Win32Extended.FileIdLow">
+            <summary>
+            Gets the low 64-bit identifier for the file.
+            </summary>
+            <value>The low 64-bit identifier file the file.</value>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.Win32Extended.FileIdHigh">
+            <summary>
+            Gets the high 64-bit identifier for the file.
+            </summary>
+            <value>The high 64-bit identifier file the file.</value>
+        </member>
+        <member name="T:RJCP.IO.FileSystem.GenericNodeInfo">
+            <summary>
+            Get file information for all operating systems.
+            </summary>
+            <remarks>
+            This class is generic and can only compare the name of the file, not the what the file actually points to. File
+            names are not normalised prior.
+            </remarks>
+        </member>
+        <member name="T:RJCP.IO.FileSystem.MonoUnixNodeInfo">
+            <summary>
+            Get file information for Windows Operating Systems.
+            </summary>
+            <remarks>
+            This class depends on glibc v6 to work (the <c>readlink</c> function). Testing with .NET 7 on Ubuntu 22.04 shows that
+            <c>File.ResolveLinkTarget(path, false)</c> will only return correct results if the <c>path</c> has a file portion.
+            </remarks>
+        </member>
+        <member name="T:RJCP.IO.FileSystem.NodeInfo`2">
+            <summary>
+            A common implementation for equality for <see cref="T:RJCP.IO.FileSystem.INodeInfo"/>.
+            </summary>
+            <typeparam name="T">The type of the object being implemented.</typeparam>
+            <typeparam name="TE">
+            The type of the extended information. This is downcasted to <see cref="T:RJCP.IO.IFileSystemExtended"/> through
+            <see cref="P:RJCP.IO.FileSystem.NodeInfo`2.Extended"/>, returning the property <see cref="P:RJCP.IO.FileSystem.NodeInfo`2.ExtendedInfo"/> which
+            is effectively aliased to avoid having to do excessive typecasting in implementations.
+            </typeparam>
+            <remarks>
+            Ensure that derived classes implement <see cref="M:System.Object.GetHashCode"/> to complement the implementation of
+            <see cref="M:RJCP.IO.FileSystem.NodeInfo`2.Equals(System.Object)"/> in this abstract class.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.NodeInfo`2.Type">
+            <summary>
+            Gets the type of information obtained, which depends on the OS at runtime.
+            </summary>
+            <value>The type of the information obtained.</value>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.NodeInfo`2.LinkTarget">
+            <summary>
+            If this is a reparse point, get the path of the target.
+            </summary>
+            <value>The link target path.</value>
+            <remarks>
+            If this value is <see langword="null"/> or empty, then this is not a reparse point, or it is not known.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.NodeInfo`2.Path">
+            <summary>
+            Gets the path of the file.
+            </summary>
+            <value>The path.</value>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.NodeInfo`2.ExtendedInfo">
+            <summary>
+            Gets the extended information based on the implementing type.
+            </summary>
+            <value>The extended information.</value>
+            <remarks>
+            Derived classes from this abstract class should override and use this concrete type, to provide for better
+            readable code. .NET C# doesn't support overriding methods with different return types.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystem.NodeInfo`2.Extended">
+            <summary>
+            Gets the extended information, which the <see cref="T:RJCP.IO.FileSystemNodeInfo"/> can return.
+            </summary>
+            <value>The extended information.</value>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.NodeInfo`2.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to this instance.
+            </summary>
+            <param name="obj">The object to compare with the current object.</param>
+            <returns>
+            <see langword="true"/> if the specified <see cref="T:System.Object"/> is equal to this instance; otherwise,
+            <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.NodeInfo`2.Equals(RJCP.IO.FileSystem.INodeInfo)">
+            <summary>
+            Indicates whether the current object is equal to another object of the same type.
+            </summary>
+            <param name="other">An object to compare with this object.</param>
+            <returns>
+            <see langword="true"/> if the current object is equal to the <paramref name="other"/> parameter; otherwise,
+            <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.NodeInfo`2.Equals(`0)">
+            <summary>
+            Indicates whether the current object is equal to another object of the same type.
+            </summary>
+            <param name="other">An object to compare with this object.</param>
+            <returns>
+            <see langword="true"/> if the current object is equal to the <paramref name="other"/> parameter; otherwise,
+            <see langword="false"/>.
+            </returns>
+            <remarks>An implementation should implement this method specific to the implementation obtained.</remarks>
+        </member>
+        <member name="T:RJCP.IO.FileSystem.Win32NodeInfo">
+            <summary>
+            Get file information for Windows Operating Systems.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.Win32NodeInfo.GetLinkTarget(System.String)">
+            <summary>
+            Gets the link to the target.
+            </summary>
+            <param name="path">The path of the reparse point.</param>
+            <returns>The string with the link to the target.</returns>
+            <exception cref="T:System.IO.FileNotFoundException">Link <paramref name="path"/> can't be resolved</exception>
+            <remarks>
+            It opens the file so that the end target is resolved, and gets the name of the file. This function assumes
+            that <paramref name="path"/> is already determined to be a reparse point.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.Win32NodeInfo.GetLinkTarget(System.String,Microsoft.Win32.SafeHandles.SafeFileHandle)">
+            <summary>
+            Gets the link to the target.
+            </summary>
+            <param name="path">The path of the reparse point.</param>
+            <param name="unresolvedLink">
+            The already opened handle to the reparse point, so it doesn't need to be opened twice.
+            </param>
+            <returns>The string with the link to the target.</returns>
+            <remarks>
+            It opens the file so that the end target is resolved, and gets the name of the file. This function assumes
+            that <paramref name="path"/> is already determined to be a reparse point. If opening the path fails, the
+            <paramref name="unresolvedLink"/> is then used to get the reparse point information which contains the link.
+            Therefore, it is important that the <paramref name="unresolvedLink"/> was already opened with
+            <see cref="M:RJCP.IO.FileSystem.Win32NodeInfo.GetFileHandle(System.String,System.Boolean)"/> without resolving links.
+            <para>The following exceptions are returned as an error:</para>
+            <para>
+            <see cref="T:System.IO.FileNotFoundException"/> - Link <paramref name="path"/> can't be resolved. See the inner
+            exception for more details.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.Win32NodeInfo.GetLinkTargetResolve(System.String,System.Boolean)">
+            <summary>
+            Gets the reparse link information with recursion.
+            </summary>
+            <param name="path">The path of the reparse point.</param>
+            <param name="mustResolve">Return an error if recursion fails that the final target cannot be found.</param>
+            <returns>The last link the reparse point redirects to.</returns>
+            <remarks>
+            Uses specific I/O control codes to the file system to get the reparse points. This is using the Microsoft
+            specific reparse points. As such, vendor specific reparse points are not parsed as they are unknown.
+            <para>The following exceptions are returned as an error:</para>
+            <para>
+            <see cref="T:System.IO.FileNotFoundException"/> - Link <paramref name="path"/> can't be resolved. See the inner
+            exception for more details.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.Win32NodeInfo.GetLinkTargetResolve(System.String,Microsoft.Win32.SafeHandles.SafeFileHandle,System.Boolean)">
+            <summary>
+            Gets the reparse link information with recursion.
+            </summary>
+            <param name="path">The path of the reparse point.</param>
+            <param name="file">
+            The already opened handle to the reparse point from <paramref name="path"/>, so it doesn't need to be opened
+            twice.
+            </param>
+            <param name="mustResolve">Return an error if recursion fails that the final target cannot be found.</param>
+            <returns>The last link the reparse point redirects to.</returns>
+            <exception cref="T:System.ArgumentException">The parameter <paramref name="file"/> is not valid.</exception>
+            <remarks>
+            Uses specific I/O control codes to the file system to get the reparse points. This is using the Microsoft
+            specific reparse points. As such, vendor specific reparse points are not parsed as they are unknown.
+            <para>The following exceptions are returned as an error:</para>
+            <para>
+            <see cref="T:System.IO.FileNotFoundException"/> - Link <paramref name="path"/> can't be resolved. See the inner
+            exception for more details.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.Win32NodeInfo.CheckReparseStructs">
+            <summary>
+            Checks the reparse structs.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">There is an internal error.</exception>
+            <remarks>
+            This method ensures that the <see cref="T:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Generic"/> is large enough to contain
+            all data before copying to other structs. If not, then we have an internal programming error and should
+            abort and fix the code.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.Win32NodeInfo.GetLinkTargetDirect(System.String)">
+            <summary>
+            Gets the reparse link information without recursion.
+            </summary>
+            <param name="path">The path of the reparse point.</param>
+            <returns>
+            The link the reparse point redirects to. If the result is <see langword="null"/>, then the reparse tag is
+            unknown.
+            </returns>
+            <remarks>
+            Uses specific I/O control codes to the file system to get the reparse points. This is using the Microsoft
+            specific reparse points. As such, vendor specific reparse points are not parsed as they are unknown.
+            <para>The following exceptions are returned as an error:</para>
+            <para>
+            <see cref="T:System.IO.FileNotFoundException"/> - Link <paramref name="path"/> can't be resolved. See the inner
+            exception for more details.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystem.Win32NodeInfo.GetLinkTargetDirect(System.String,Microsoft.Win32.SafeHandles.SafeFileHandle)">
+            <summary>
+            Gets the reparse link information without recursion.
+            </summary>
+            <param name="path">The path of the reparse point.</param>
+            <param name="file">
+            The already opened handle to the reparse point from <paramref name="path"/>, so it doesn't need to be opened
+            twice.
+            </param>
+            <returns>
+            The link the reparse point redirects to. If the result is <see langword="null"/>, then the reparse tag is
+            unknown.
+            </returns>
+            <exception cref="T:System.ArgumentException">The parameter <paramref name="file"/> is not valid.</exception>
+            <remarks>
+            Uses specific I/O control codes to the file system to get the reparse points. This is using the Microsoft
+            specific reparse points. As such, vendor specific reparse points are not parsed as they are unknown.
+            <para>The following exceptions are returned as an error:</para>
+            <para>
+            <see cref="T:System.IO.FileNotFoundException"/> - Link <paramref name="path"/> can't be resolved. See the inner
+            exception for more details.
+            </para>
+            </remarks>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.FileExecutable">
+            <summary>
+            Get properties about a potentially executable file.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Files.Exe.FileExecutable.GetFile(System.String)">
+            <summary>
+            Gets information about the executable file.
+            </summary>
+            <param name="path">The path to the executable file.</param>
+            <returns>
+            A reference to a <see cref="T:RJCP.IO.Files.Exe.FileExecutable"/> (or derived), or <see langword="null"/> if the file is not an
+            executable format.
+            </returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="path"/> is <see langword="null"/>.</exception>
+            <exception cref="T:System.ArgumentException">
+            <paramref name="path"/> is invalid (empty or whitespace).
+            <para>- or -</para>
+            .NET Framework and .NET Core versions older than 2.1: path is an empty string (""), contains only white
+            space, or contains one or more invalid characters.
+            <para>- or -</para>
+            <paramref name="path"/> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in an NTFS
+            environment.
+            </exception>
+            <exception cref="T:System.NotSupportedException">
+            <paramref name="path"/> refers to a non-file device, such as "con:", "com1:", "lpt1:", etc. in a non-NTFS
+            environment.
+            </exception>
+            <exception cref="T:System.IO.FileNotFoundException">
+            The file specified by <paramref name="path"/> does not exist.
+            </exception>
+            <exception cref="T:System.IO.IOException">
+            The file is invalid, or cannot be properly read.
+            <para>- or -</para>
+            An I/O error specified by <paramref name="path"/> occurred.
+            </exception>
+            <exception cref="T:System.Security.SecurityException">
+            The caller does not have the required permission.
+            </exception>
+            <exception cref="T:System.IO.DirectoryNotFoundException">
+            The specified path is invalid, such as being on an unmapped drive.
+            </exception>
+            <exception cref="T:System.UnauthorizedAccessException">Access is not permitted by the operating system.</exception>
+            <exception cref="T:System.IO.PathTooLongException">
+            The specified path, file name, or both exceed the system-defined maximum length.
+            </exception>
+            <remarks>
+            If the file is not recognisable, then <see langword="null"/> is returned. Otherwise an object deriving from
+            this class <see cref="T:RJCP.IO.Files.Exe.FileExecutable"/> is returned. Note, that if the result is not <see langword="null"/>,
+            future implementations may add new derived classes, so you should check all properties for determining the
+            file type (e.g. if the file is not a PE Executable on Windows, one cannot assume that it is therefore an ELF
+            file for Linux, other formats may be defined at a later time).
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.Files.Exe.FileExecutable.GetFile(RJCP.IO.Path)">
+            <summary>
+            Gets information about the executable file.
+            </summary>
+            <param name="path">The path to the executable file.</param>
+            <returns>
+            A reference to a <see cref="T:RJCP.IO.Files.Exe.FileExecutable"/> (or derived), or <see langword="null"/> if the file is not an
+            executable format.
+            </returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="path"/> is <see langword="null"/>.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="path"/> is invalid (empty or whitespace).</exception>
+            <remarks>
+            If the file is not recognisable, then <see langword="null"/> is returned. Otherwise an object deriving from
+            this class <see cref="T:RJCP.IO.Files.Exe.FileExecutable"/> is returned. Note, that if the result is not <see langword="null"/>,
+            future implementations may add new derived classes, so you should check all properties for determining the
+            file type (e.g. if the file is not a PE Executable on Windows, one cannot assume that it is therefore an ELF
+            file for Linux, other formats may be defined at a later time).
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.FileExecutable.MachineType">
+            <summary>
+            Gets the type of the machine the executable targets.
+            </summary>
+            <value>The type of the machine the executable targets.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.FileExecutable.TargetOs">
+            <summary>
+            Gets the OS the executable targets.
+            </summary>
+            <value>The OS the executable targets.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.FileExecutable.IsLittleEndian">
+            <summary>
+            Gets a value indicating whether this instance is little endian.
+            </summary>
+            <value><see langword="true"/> if this instance is little endian; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.FileExecutable.IsExe">
+            <summary>
+            Gets a value indicating whether this instance is an executable.
+            </summary>
+            <value><see langword="true"/> if this instance is executable; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.FileExecutable.IsDll">
+            <summary>
+            Gets a value indicating whether this instance is DLL.
+            </summary>
+            <value><see langword="true"/> if this instance is DLL; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.FileExecutable.ArchitectureSize">
+            <summary>
+            Gets the architecture address size for the executable binary.
+            </summary>
+            <value>The architecture address size of the executable binary.</value>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.FileMachineType">
+            <summary>
+            The Machine Type for the Executable File.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Unknown">
+            <summary>
+            The machine type is unknown.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Arm">
+            <summary>
+            The machine type is 32-bit ARM (e.g. Cortex A9).
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Arm64">
+            <summary>
+            The machine type is 64-bit ARM.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.ArmThumb">
+            <summary>
+            The machine type is ARM Thumb.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.ArmThumb2">
+            <summary>
+            The machine type is ARM Thumb-2
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Intel386">
+            <summary>
+            The machine type is Intel x86 32-bit.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Itanium64">
+            <summary>
+            The machine type is Itanium 64-bit.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Amd64">
+            <summary>
+            The machine type is AMD x86 64-bit.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Alpha">
+            <summary>
+            The machine type is DEC Alpha.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.PowerPC">
+            <summary>
+            The machine type is Power PC.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.PowerPC64">
+            <summary>
+            The machine type is PowerPC 64-bit.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Sparc">
+            <summary>
+            The machine type is Sparc.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.SparcV9">
+            <summary>
+            The machine type is SparcV9.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.RiscV">
+            <summary>
+            The machine type is Risc-V.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Mips">
+            <summary>
+            The machine type is MIPS.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.PARISC">
+            <summary>
+            The machine type is HP-PARISC.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.S390x">
+            <summary>
+            The machine type is IBM S390x.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.M68k">
+            <summary>
+            The machine type is Motorola 68000.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.Vax">
+            <summary>
+            The machine type is Digital VAX.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileMachineType.SuperH">
+            <summary>
+            The machine type is Super H.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.FileTargetOs">
+            <summary>
+            A list of target OS for executable files.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.Unknown">
+            <summary>
+            The target OS ABI is unknown.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.Windows">
+            <summary>
+            The target OS ABI is Windows.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.SysV">
+            <summary>
+            The target OS ABI is System-V ABI.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.Linux">
+            <summary>
+            The target OS ABI is Linux.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.Solaris">
+            <summary>
+            The target OS ABI is Solaris.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.NetBSD">
+            <summary>
+            The target OS ABI is NetBSD.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.FreeBSD">
+            <summary>
+            The target OS ABI is FreeBSD.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.OpenBSD">
+            <summary>
+            The target OS ABI is OpenBSD.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.HPUX">
+            <summary>
+            The target OS ABI is HP Unix.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.FileTargetOs.Arm">
+            <summary>
+            The target OS ABI is Arm.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.UnixElfExecutable">
+            <summary>
+            A Unix ELF <see cref="T:RJCP.IO.Files.Exe.FileExecutable"/>.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Files.Exe.UnixElfExecutable.GetIsExe(System.IO.BinaryReader,RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr@)">
+            <summary>
+            Reads the Program Header to see if there is a P_INTERP header.
+            </summary>
+            <param name="br">The <see cref="T:System.IO.BinaryReader"/> for the file.</param>
+            <param name="hdr">The 32-bit ELF header.</param>
+            <returns><see langword="true"/> if this is likely an executable, <see langword="false"/> otherwise.</returns>
+        </member>
+        <member name="M:RJCP.IO.Files.Exe.UnixElfExecutable.GetIsExe(System.IO.BinaryReader,RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr@)">
+            <summary>
+            Reads the Program Header to see if there is a P_INTERP header.
+            </summary>
+            <param name="br">The <see cref="T:System.IO.BinaryReader"/> for the file.</param>
+            <param name="hdr">The 32-bit ELF header.</param>
+            <returns><see langword="true"/> if this is likely an executable, <see langword="false"/> otherwise.</returns>
+        </member>
+        <member name="M:RJCP.IO.Files.Exe.UnixElfExecutable.GetIsDll(System.IO.BinaryReader,RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr@)">
+            <summary>
+            Reads the Program Header to find an SONAME.
+            </summary>
+            <param name="br">The <see cref="T:System.IO.BinaryReader"/> for the file.</param>
+            <param name="hdr">The 32-bit ELF header.</param>
+            <returns><see langword="true"/> if this is likely a DLL, <see langword="false"/> otherwise.</returns>
+        </member>
+        <member name="M:RJCP.IO.Files.Exe.UnixElfExecutable.GetIsDll(System.IO.BinaryReader,RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr@)">
+            <summary>
+            Reads the Program Header to find an SONAME.
+            </summary>
+            <param name="br">The <see cref="T:System.IO.BinaryReader"/> for the file.</param>
+            <param name="hdr">The 32-bit ELF header.</param>
+            <returns><see langword="true"/> if this is likely a DLL, <see langword="false"/> otherwise.</returns>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.UnixElfExecutable.MachineType">
+            <summary>
+            Gets the type of the machine the executable targets.
+            </summary>
+            <value>The type of the machine the executable targets.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.UnixElfExecutable.TargetOs">
+            <summary>
+            Gets the OS the executable targets.
+            </summary>
+            <value>The OS the executable targets.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.UnixElfExecutable.IsLittleEndian">
+            <summary>
+            Gets a value indicating whether this instance is little endian.
+            </summary>
+            <value><see langword="true"/> if this instance is little endian; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.UnixElfExecutable.IsExe">
+            <summary>
+            Gets a value indicating whether this instance is an executable.
+            </summary>
+            <value><see langword="true"/> if this instance is executable; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.UnixElfExecutable.IsDll">
+            <summary>
+            Gets a value indicating whether this instance is DLL.
+            </summary>
+            <value><see langword="true"/> if this instance is DLL; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.UnixElfExecutable.ArchitectureSize">
+            <summary>
+            Gets the architecture address size for the executable binary.
+            </summary>
+            <value>The architecture address size of the executable binary.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.UnixElfExecutable.IsCore">
+            <summary>
+            Gets a value indicating whether this instance is a core dump file.
+            </summary>
+            <value>
+            <see langword="true"/> if this instance is a core dump file; otherwise, <see langword="false"/>.
+            </value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.UnixElfExecutable.IsPositionIndependent">
+            <summary>
+            Gets a value indicating whether this instance is position independent.
+            </summary>
+            <value><see langword="true"/> if this instance is position independent; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_dyn">
+            <summary>
+            The dynamic section contains a series of structures that hold relevant dynamic linking information.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_dyn.d_tag">
+            <summary>
+            The tag for the data on how to interpret.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_dyn.d_val">
+            <summary>
+            The value or address for the tag.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr">
+            <summary>
+            32-bit ELF Header.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_ident">
+            <summary>
+            This array of bytes specifies how to interpret the file, independent of the processor or the file's
+            remaining contents.Within this array everything is named by macros, which start with the prefix EI_ and
+            may contain values which start with the prefix ELF.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_type">
+            <summary>
+            This member of the structure identifies the object file type.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_machine">
+            <summary>
+            This member specifies the required architecture for an individual file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_version">
+            <summary>
+            This member identifies the file version.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_entry">
+            <summary>
+            This member gives the virtual address to which the system first transfers control, thus starting the
+            process.If the file has no associated entry point, this member holds zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_phoff">
+            <summary>
+            This member holds the program header table's file offset in bytes.If the file has no program header
+            table, this member holds zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_shoff">
+            <summary>
+            This member holds the section header table's file offset in bytes.If the file has no section header
+            table, this member holds zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_flags">
+            <summary>
+            This member holds processor-specific flags associated with the file.Flag names take the form
+            EF_`machine_flag'. Currently, no flags have been defined.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_ehsize">
+            <summary>
+            This member holds the ELF header's size in bytes.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_phentsize">
+            <summary>
+            This member holds the size in bytes of one entry in the file's program header table; all entries are the
+            same size.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_phnum">
+            <summary>
+            This member holds the number of entries in the program header table. Thus the product of e_phentsize and
+            e_phnum gives the table's size in bytes. If a file has no program header, e_phnum holds the value zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_shentsize">
+            <summary>
+            This member holds a sections header's size in bytes. A section header is one entry in the section header
+            table; all entries are the same size.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_shnum">
+            <summary>
+            This member holds the number of entries in the section header table. Thus the product of e_shentsize and
+            e_shnum gives the section header table's size in bytes. If a file has no section header table, e_shnum
+            holds the value of zero. If the number of entries in the section header table is larger than or equal to
+            SHN_LORESERVE (0xff00), e_shnum holds the value zero and the real number of entries in the section
+            header table is held in the sh_size member of the initial entry in section header table. Otherwise, the
+            sh_size member of the initial entry in the section header table holds the value zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_hdr.e_shstrndx">
+            <summary>
+            This member holds the section header table index of the entry associated with the section name string
+            table. If the file has no section name string table, this member holds the value SHN_UNDEF. If the index
+            of section name string table section is larger than or equal to SHN_LORESERVE (0xff00), this member
+            holds SHN_XINDEX (0xffff) and the real index of the section name string table section is held in the
+            sh_link member of the initial entry in section header table. Otherwise, the sh_link member of the
+            initial entry in section header table contains the value zero.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr">
+            <summary>
+            A file's section header table lets one locate all the file's sections.The section header table is an array
+            of Elf32_Shdr or Elf64_Shdr structures.The ELF header's e_shoff member gives the byte offset from the
+            beginning of the file to the section header table.e_shnum holds the number of entries the section header
+            table contains.e_shentsize holds the size in bytes of each entry.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_name">
+            <summary>
+            This member specifies the name of the section. Its value is an index into the section header string
+            table section, giving the location of a null-terminated string.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_type">
+            <summary>
+            This member categorizes the section's contents and semantics.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_flags">
+            <summary>
+            Sections support one-bit flags that describe miscellaneous attributes.If a flag bit is set in sh_flags,
+            the attribute is "on" for the section.Otherwise, the attribute is "off" or does not apply. Undefined
+            attributes are set to zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_addr">
+            <summary>
+            If this section appears in the memory image of a process, this member holds the address at which the
+            section's first byte should reside.Otherwise, the member contains zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_offset">
+            <summary>
+            This member's value holds the byte offset from the beginning of the file to the first byte in the
+            section. One section type, SHT_NOBITS, occupies no space in the file, and its sh_offset member locates
+            the conceptual placement in the file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_size">
+            <summary>
+            This member holds the section's size in bytes. Unless the section type is SHT_NOBITS, the section
+            occupies sh_size bytes in the file.A section of type SHT_NOBITS may have a nonzero size, but it occupies
+            no space in the file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_link">
+            <summary>
+            This member holds a section header table index link, whose interpretation depends on the section type.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_info">
+            <summary>
+            This member holds extra information, whose interpretation depends on the section type.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_addralign">
+            <summary>
+            Some sections have address alignment constraints. If a section holds a doubleword, the system must
+            ensure doubleword alignment for the entire section.That is, the value of sh_addr must be congruent to
+            zero, modulo the value of sh_addralign.Only zero and positive integral powers of two are allowed.The
+            value 0 or 1 means that the section has no alignment constraints.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_shdr.sh_entsize">
+            <summary>
+            Some sections hold a table of fixed-sized entries, such as a symbol table.For such a section, this
+            member gives the size in bytes for each entry.This member contains zero if the section does not hold a
+            table of fixed-size entries.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_dyn.d_tag">
+            <summary>
+            The tag for the data on how to interpret.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_dyn.d_val">
+            <summary>
+            The value or address for the tag.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr">
+            <summary>
+            32-bit ELF Program Header.
+            </summary>
+            <remarks>
+            An executable or shared object file's program header table is an array of structures, each describing a
+            segment or other information the system needs to prepare the program for execution.An object file segment
+            contains one or more sections. Program headers are meaningful only for executable and shared object files. A
+            file specifies its own program header size with the ELF header's e_phentsize and e_phnum members. The ELF
+            program header is described by the type Elf32_Phdr or Elf64_Phdr depending on the architecture
+            </remarks>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr.p_type">
+            <summary>
+            This member of the structure indicates what kind of segment this array element describes or how to
+            interpret the array element's information.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr.p_flags">
+            <summary>
+            This member holds a bit mask of flags relevant to the segment.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr.p_offset">
+            <summary>
+            This member holds the offset from the beginning of the file at which the first byte of the segment
+            resides.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr.p_vaddr">
+            <summary>
+            This member holds the virtual address at which the first byte of the segment resides in memory.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr.p_paddr">
+            <summary>
+            On systems for which physical addressing is relevant, this member is reserved for the segment's physical
+            address. Under BSD this member is not used and must be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr.p_filesz">
+            <summary>
+            This member holds the number of bytes in the file image of the segment. It may be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr.p_memsz">
+            <summary>
+            This member holds the number of bytes in the memory image of the segment. It may be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_phdr.p_align">
+            <summary>
+            This member holds the value to which the segments are aligned in memory and in the file.Loadable process
+            segments must have congruent values for p_vaddr and p_offset, modulo the page size. Values of zero and
+            one mean no alignment is required.Otherwise, p_align should be a positive, integral power of two, and
+            p_vaddr should equal p_offset, modulo p_align.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr">
+            <summary>
+            32-bit ELF Program Header.
+            </summary>
+            <remarks>
+            An executable or shared object file's program header table is an array of structures, each describing a
+            segment or other information the system needs to prepare the program for execution.An object file segment
+            contains one or more sections. Program headers are meaningful only for executable and shared object files. A
+            file specifies its own program header size with the ELF header's e_phentsize and e_phnum members. The ELF
+            program header is described by the type Elf32_Phdr or Elf64_Phdr depending on the architecture
+            </remarks>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr.p_type">
+            <summary>
+            This member of the structure indicates what kind of segment this array element describes or how to
+            interpret the array element's information.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr.p_offset">
+            <summary>
+            This member holds the offset from the beginning of the file at which the first byte of the segment
+            resides.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr.p_vaddr">
+            <summary>
+            This member holds the virtual address at which the first byte of the segment resides in memory.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr.p_paddr">
+            <summary>
+            On systems for which physical addressing is relevant, this member is reserved for the segment's physical
+            address. Under BSD this member is not used and must be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr.p_filesz">
+            <summary>
+            This member holds the number of bytes in the file image of the segment. It may be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr.p_memsz">
+            <summary>
+            This member holds the number of bytes in the memory image of the segment. It may be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr.p_flags">
+            <summary>
+            This member holds a bit mask of flags relevant to the segment.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf32_phdr.p_align">
+            <summary>
+            This member holds the value to which the segments are aligned in memory and in the file.Loadable process
+            segments must have congruent values for p_vaddr and p_offset, modulo the page size. Values of zero and
+            one mean no alignment is required.Otherwise, p_align should be a positive, integral power of two, and
+            p_vaddr should equal p_offset, modulo p_align.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr">
+            <summary>
+            32-bit ELF Header.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_ident">
+            <summary>
+            This array of bytes specifies how to interpret the file, independent of the processor or the file's
+            remaining contents.Within this array everything is named by macros, which start with the prefix EI_ and
+            may contain values which start with the prefix ELF.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_type">
+            <summary>
+            This member of the structure identifies the object file type.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_machine">
+            <summary>
+            This member specifies the required architecture for an individual file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_version">
+            <summary>
+            This member identifies the file version.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_entry">
+            <summary>
+            This member gives the virtual address to which the system first transfers control, thus starting the
+            process.If the file has no associated entry point, this member holds zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_phoff">
+            <summary>
+            This member holds the program header table's file offset in bytes.If the file has no program header
+            table, this member holds zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_shoff">
+            <summary>
+            This member holds the section header table's file offset in bytes.If the file has no section header
+            table, this member holds zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_flags">
+            <summary>
+            This member holds processor-specific flags associated with the file.Flag names take the form
+            EF_`machine_flag'. Currently, no flags have been defined.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_ehsize">
+            <summary>
+            This member holds the ELF header's size in bytes.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_phentsize">
+            <summary>
+            This member holds the size in bytes of one entry in the file's program header table; all entries are the
+            same size.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_phnum">
+            <summary>
+            This member holds the number of entries in the program header table. Thus the product of e_phentsize and
+            e_phnum gives the table's size in bytes. If a file has no program header, e_phnum holds the value zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_shentsize">
+            <summary>
+            This member holds a sections header's size in bytes. A section header is one entry in the section header
+            table; all entries are the same size.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_shnum">
+            <summary>
+            This member holds the number of entries in the section header table. Thus the product of e_shentsize and
+            e_shnum gives the section header table's size in bytes. If a file has no section header table, e_shnum
+            holds the value of zero. If the number of entries in the section header table is larger than or equal to
+            SHN_LORESERVE (0xff00), e_shnum holds the value zero and the real number of entries in the section
+            header table is held in the sh_size member of the initial entry in section header table. Otherwise, the
+            sh_size member of the initial entry in the section header table holds the value zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_hdr.e_shstrndx">
+            <summary>
+            This member holds the section header table index of the entry associated with the section name string
+            table. If the file has no section name string table, this member holds the value SHN_UNDEF. If the index
+            of section name string table section is larger than or equal to SHN_LORESERVE (0xff00), this member
+            holds SHN_XINDEX (0xffff) and the real index of the section name string table section is held in the
+            sh_link member of the initial entry in section header table. Otherwise, the sh_link member of the
+            initial entry in section header table contains the value zero.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr">
+            <summary>
+            A file's section header table lets one locate all the file's sections.The section header table is an array
+            of Elf32_Shdr or Elf64_Shdr structures.The ELF header's e_shoff member gives the byte offset from the
+            beginning of the file to the section header table.e_shnum holds the number of entries the section header
+            table contains.e_shentsize holds the size in bytes of each entry.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_name">
+            <summary>
+            This member specifies the name of the section. Its value is an index into the section header string
+            table section, giving the location of a null-terminated string.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_type">
+            <summary>
+            This member categorizes the section's contents and semantics.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_flags">
+            <summary>
+            Sections support one-bit flags that describe miscellaneous attributes.If a flag bit is set in sh_flags,
+            the attribute is "on" for the section.Otherwise, the attribute is "off" or does not apply. Undefined
+            attributes are set to zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_addr">
+            <summary>
+            If this section appears in the memory image of a process, this member holds the address at which the
+            section's first byte should reside.Otherwise, the member contains zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_offset">
+            <summary>
+            This member's value holds the byte offset from the beginning of the file to the first byte in the
+            section. One section type, SHT_NOBITS, occupies no space in the file, and its sh_offset member locates
+            the conceptual placement in the file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_size">
+            <summary>
+            This member holds the section's size in bytes. Unless the section type is SHT_NOBITS, the section
+            occupies sh_size bytes in the file.A section of type SHT_NOBITS may have a nonzero size, but it occupies
+            no space in the file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_link">
+            <summary>
+            This member holds a section header table index link, whose interpretation depends on the section type.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_info">
+            <summary>
+            This member holds extra information, whose interpretation depends on the section type.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_addralign">
+            <summary>
+            Some sections have address alignment constraints. If a section holds a doubleword, the system must
+            ensure doubleword alignment for the entire section.That is, the value of sh_addr must be congruent to
+            zero, modulo the value of sh_addralign.Only zero and positive integral powers of two are allowed.The
+            value 0 or 1 means that the section has no alignment constraints.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Unix.ElfHeader.elf64_shdr.sh_entsize">
+            <summary>
+            Some sections hold a table of fixed-sized entries, such as a symbol table.For such a section, this
+            member gives the size in bytes for each entry.This member contains zero if the section does not hold a
+            table of fixed-size entries.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS">
+            <summary>
+            The following values are defined for the DllCharacteristics field of the optional header.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.IMAGE_LIBRARY_PROCESS_INIT">
+            <summary>
+            Reserved. Borland Linker.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.IMAGE_LIBRARY_PROCESS_TERM">
+            <summary>
+            Reserved. Borland Linker.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.IMAGE_LIBRARY_THREAD_INIT">
+            <summary>
+            Reserved. Borland Linker.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.IMAGE_LIBRARY_THREAD_TERM">
+            <summary>
+            Reserved. Borland Linker.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.HIGH_ENTROPY_VA">
+            <summary>
+            Image can handle a high entropy 64-bit virtual address space.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.DYNAMIC_BASE">
+            <summary>
+            DLL can be relocated at load time.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.FORCE_INTEGRITY">
+            <summary>
+            Code Integrity checks are enforced.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.NX_COMPAT">
+            <summary>
+            Image is NX compatible.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.NO_ISOLATION">
+            <summary>
+            Isolation aware, but do not isolate the image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.NO_SEH">
+            <summary>
+            Does not use structured exception (SE) handling. No SE handler may be called in this image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.NO_BIND">
+            <summary>
+            Do not bind the image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.APPCONTAINER">
+            <summary>
+            Image must execute in an AppContainer.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.WDM_DRIVER">
+            <summary>
+            A WDM driver
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.GUARD_CF">
+            <summary>
+            Image supports Control Flow Guard.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DLLCHARACTERISTICS.TERMINAL_SERVER_AWARE">
+            <summary>
+            Terminal Server aware.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER">
+            <summary>
+            DOS .EXE header
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_magic">
+            <summary>
+            Magic Number.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_cblp">
+            <summary>
+            Bytes on last page of file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_cp">
+            <summary>
+            Pages in file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_crlc">
+            <summary>
+            Relocations.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_cparhdr">
+            <summary>
+            Size of header in paragraphs.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_minalloc">
+            <summary>
+            Minimum extra paragraphs needed.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_maxalloc">
+            <summary>
+            Maximum extra paragraphs needed.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_ss">
+            <summary>
+            Initial (relative) SS value.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_sp">
+            <summary>
+            Initial SP value.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_csum">
+            <summary>
+            Checksum.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_ip">
+            <summary>
+            Initial IP value.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_cs">
+            <summary>
+            Initial (relative) CS value.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_lfarlc">
+            <summary>
+            File address of relocation table.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_ovno">
+            <summary>
+            Overlay number.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_oemid">
+            <summary>
+            OEM identifier (for e_oeminfo).
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_oeminfo">
+            <summary>
+            OEM information; e_oemid specific.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_DOS_HEADER.e_lfanew">
+            <summary>
+            File address of new exe header.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType">
+            <summary>
+            The Characteristics field contains flags that indicate attributes of the object or image file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.UNKNOWN">
+            <summary>
+            The content of this field is assumed to be applicable to any machine type.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.TARGET_HOST">
+            <summary>
+            Useful for indicating we want to interact with the host and not a WoW guest.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.ALPHA">
+            <summary>
+            Alpha AXP, 32-bit address space.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.ALPHA64">
+            <summary>
+            Alpha 64, 64-bit address space.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.AM33">
+            <summary>
+            Matsushita AM33.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.AMD64">
+            <summary>
+            x64.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.ARM">
+            <summary>
+            ARM little endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.ARM64">
+            <summary>
+            ARM64 little endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.ARMNT">
+            <summary>
+            ARM Thumb-2 Little-Endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.AXP64">
+            <summary>
+            AXP 64 (Same as Alpha 64).
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.CEE">
+            <summary>
+            CEE.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.CEF">
+            <summary>
+            CEF.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.EBC">
+            <summary>
+            EFI byte code.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.I386">
+            <summary>
+            Intel 386 or later processors and compatible processors.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.IA64">
+            <summary>
+            Intel Itanium processor family.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.LOONGARCH32">
+            <summary>
+            LoongArch 32-bit processor family.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.LOONGARCH64">
+            <summary>
+            LoongArch 64-bit processor family.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.M32R">
+            <summary>
+            Mitsubishi M32R little endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.MIPS16">
+            <summary>
+            MIPS16.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.MIPSFPU">
+            <summary>
+            MIPS with FPU.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.MIPSFPU16">
+            <summary>
+            MIPS16 with FPU.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.POWERPC">
+            <summary>
+            Power PC little endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.POWERPCFP">
+            <summary>
+            Power PC with floating point support.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.R3000">
+            <summary>
+            MIPS little-endian, 0x160 big-endian
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.R3000BE">
+            <summary>
+            MIPS little-endian, 0x160 big-endian
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.R4000">
+            <summary>
+            MIPS little endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.R10000">
+            <summary>
+            MIPS little-endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.RISCV32">
+            <summary>
+            RISC-V 32-bit address space.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.RISCV64">
+            <summary>
+            RISC-V 64-bit address space.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.RISCV128">
+            <summary>
+            RISC-V 128-bit address space.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.SH3">
+            <summary>
+            Hitachi SH3.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.SH3DSP">
+            <summary>
+            Hitachi SH3 DSP.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.SH3E">
+            <summary>
+            SH3E little-endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.SH4">
+            <summary>
+            Hitachi SH4 little-endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.SH5">
+            <summary>
+            Hitachi SH5 little-endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.THUMB">
+            <summary>
+            ARM Thumb/Thumb-2 Little-Endian.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.TRICORE">
+            <summary>
+            Infineon.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_MachineType.WCEMIPSV2">
+            <summary>
+            MIPS little-endian WCE v2.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics">
+            <summary>
+            The Characteristics field contains flags that indicate attributes of the object or image file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.None">
+            <summary>
+            No flags are set.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.RELOCS_STRIPPED">
+            <summary>
+            Image only, Windows CE, and Microsoft Windows NT and later. This indicates that the file does not
+            contain base relocations and must therefore be loaded at its preferred base address. If the base address
+            is not available, the loader reports an error. The default behavior of the linker is to strip base
+            relocations from executable (EXE) files.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.EXECUTABLE_IMAGE">
+            <summary>
+            Image only. This indicates that the image file is valid and can be run. If this flag is not set, it
+            indicates a linker error.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.LINE_NUMS_STRIPPED">
+            <summary>
+            COFF line numbers have been removed. This flag is deprecated and should be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.LOCAL_SYMS_STRIPPED">
+            <summary>
+            COFF symbol table entries for local symbols have been removed. This flag is deprecated and should be
+            zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.AGGRESSIVE_WS_TRIM">
+            <summary>
+            Obsolete. Aggressively trim working set. This flag is deprecated for Windows 2000 and later and must be
+            zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.LARGE_ADDRESS_AWARE">
+            <summary>
+            Application can handle &gt; 2-GB addresses.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.BYTES_REVERSED_LO">
+            <summary>
+            Little endian: the least significant bit (LSB) precedes the most significant bit (MSB) in memory. This
+            flag is deprecated and should be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.MACHINE_32BIT_MACHINE">
+            <summary>
+            Machine is based on a 32-bit-word architecture.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.DEBUG_STRIPPED">
+            <summary>
+            Debugging information is removed from the image file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.REMOVABLE_RUN_FROM_SWAP">
+            <summary>
+            If the image is on removable media, fully load it and copy it to the swap file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.NET_RUN_FROM_SWAP">
+            <summary>
+            If the image is on network media, fully load it and copy it to the swap file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.SYSTEM">
+            <summary>
+            The image file is a system file, not a user program.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.DLL">
+            <summary>
+            The image file is a dynamic-link library (DLL). Such files are considered executable files for almost
+            all purposes, although they cannot be directly run.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.UP_SYSTEM_ONLY">
+            <summary>
+            The file should be run only on a uniprocessor machine.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_Characteristics.BYTES_REVERSED_HI">
+            <summary>
+            Big endian: the MSB precedes the LSB in memory. This flag is deprecated and should be zero.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_HEADER">
+            <summary>
+            Standard COFF file header.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_HEADER.Machine">
+            <summary>
+            The number that identifies the type of target machine.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_HEADER.NumberOfSections">
+            <summary>
+            The number of sections. This indicates the size of the section table, which immediately follows the
+            headers.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_HEADER.TimeDateStamp">
+            <summary>
+            The low 32 bits of the number of seconds since 00:00 January 1, 1970 (a C run-time time_t value), which
+            indicates when the file was created.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_HEADER.PointerToSymbolTable">
+            <summary>
+            The file offset of the COFF symbol table, or zero if no COFF symbol table is present. This value should
+            be zero for an image because COFF debugging information is deprecated.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_HEADER.NumberOfSymbols">
+            <summary>
+            The number of entries in the symbol table. This data can be used to locate the string table, which
+            immediately follows the symbol table. This value should be zero for an image because COFF debugging
+            information is deprecated.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_HEADER.SizeOfOptionalHeader">
+            <summary>
+            The size of the optional header, which is required for executable files but not for object files. This
+            value should be zero for an object file. For a description of the header format, see Optional Header
+            (Image Only).
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_FILE_HEADER.Characteristics">
+            <summary>
+            The flags that indicate the attributes of the file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.Magic">
+            <summary>
+            The unsigned integer that identifies the state of the image file. The most common number is 0x10B, which
+            identifies it as a normal executable file. 0x107 identifies it as a ROM image, and 0x20B identifies it
+            as a PE32+ executable.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.MajorLinkerVersion">
+            <summary>
+            The linker major version number.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.MinorLinkerVersion">
+            <summary>
+            The linker minor version number.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfCode">
+            <summary>
+            The size of the code (text) section, or the sum of all code sections if there are multiple sections.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfInitializedData">
+            <summary>
+            The size of the initialized data section, or the sum of all such sections if there are multiple data
+            sections.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfUninitializedData">
+            <summary>
+            The size of the uninitialized data section (BSS), or the sum of all such sections if there are multiple
+            BSS sections.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.AddressOfEntryPoint">
+            <summary>
+            The address of the entry point relative to the image base when the executable file is loaded into
+            memory. For program images, this is the starting address. For device drivers, this is the address of the
+            initialization function. An entry point is optional for DLLs. When no entry point is present, this field
+            must be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.BaseOfCode">
+            <summary>
+            The address that is relative to the image base of the beginning-of-code section when it is loaded into
+            memory.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.BaseOfData">
+            <summary>
+            The address that is relative to the image base of the beginning-of-data section when it is loaded into
+            memory.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.ImageBase">
+            <summary>
+            The preferred address of the first byte of image when loaded into memory; must be a multiple of 64 K.
+            The default for DLLs is 0x10000000. The default for Windows CE EXEs is 0x00010000. The default for
+            Windows NT, Windows 2000, Windows XP, Windows 95, Windows 98, and Windows Me is 0x00400000.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SectionAlignment">
+            <summary>
+            The alignment (in bytes) of sections when they are loaded into memory. It must be greater than or equal
+            to FileAlignment. The default is the page size for the architecture.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.FileAlignment">
+            <summary>
+            The alignment factor (in bytes) that is used to align the raw data of sections in the image file. The
+            value should be a power of 2 between 512 and 64 K, inclusive. The default is 512. If the
+            SectionAlignment is less than the architecture's page size, then FileAlignment must match
+            SectionAlignment.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.MajorOperatingSystemVersion">
+            <summary>
+            The major version number of the required operating system.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.MinorOperatingSystemVersion">
+            <summary>
+            The minor version number of the required operating system.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.MajorImageVersion">
+            <summary>
+            The major version number of the image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.MinorImageVersion">
+            <summary>
+            The minor version number of the image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.MajorSubsystemVersion">
+            <summary>
+            The major version number of the subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.MinorSubsystemVersion">
+            <summary>
+            The minor version number of the subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.Win32VersionValue">
+            <summary>
+            Reserved, must be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfImage">
+            <summary>
+            The size (in bytes) of the image, including all headers, as the image is loaded in memory. It must be a
+            multiple of SectionAlignment.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfHeaders">
+            <summary>
+            The combined size of an MS-DOS stub, PE header, and section headers rounded up to a multiple of
+            FileAlignment.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.CheckSum">
+            <summary>
+            The image file checksum. The algorithm for computing the checksum is incorporated into IMAGHELP.DLL. The
+            following are checked for validation at load time: all drivers, any DLL loaded at boot time, and any DLL
+            that is loaded into a critical Windows process.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.Subsystem">
+            <summary>
+            The subsystem that is required to run this image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.DllCharacteristics">
+            <summary>
+            The DLL characteristics.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfStackReserve">
+            <summary>
+            The size of the stack to reserve. Only SizeOfStackCommit is committed; the rest is made available one
+            page at a time until the reserve size is reached.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfStackCommit">
+            <summary>
+            The size of the stack to commit.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfHeapReserve">
+            <summary>
+            The size of the local heap space to reserve. Only SizeOfHeapCommit is committed; the rest is made
+            available one page at a time until the reserve size is reached.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.SizeOfHeapCommit">
+            <summary>
+            The size of the local heap space to commit.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.LoaderFlags">
+            <summary>
+            Reserved, must be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER32.NumberOfRvaAndSizes">
+            <summary>
+            The number of data-directory entries in the remainder of the optional header. Each describes a location
+            and size.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.Magic">
+            <summary>
+            The unsigned integer that identifies the state of the image file. The most common number is 0x10B, which
+            identifies it as a normal executable file. 0x107 identifies it as a ROM image, and 0x20B identifies it
+            as a PE32+ executable.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.MajorLinkerVersion">
+            <summary>
+            The linker major version number.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.MinorLinkerVersion">
+            <summary>
+            The linker minor version number.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfCode">
+            <summary>
+            The size of the code (text) section, or the sum of all code sections if there are multiple sections.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfInitializedData">
+            <summary>
+            The size of the initialized data section, or the sum of all such sections if there are multiple data
+            sections.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfUninitializedData">
+            <summary>
+            The size of the uninitialized data section (BSS), or the sum of all such sections if there are multiple
+            BSS sections.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.AddressOfEntryPoint">
+            <summary>
+            The address of the entry point relative to the image base when the executable file is loaded into
+            memory. For program images, this is the starting address. For device drivers, this is the address of the
+            initialization function. An entry point is optional for DLLs. When no entry point is present, this field
+            must be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.BaseOfCode">
+            <summary>
+            The address that is relative to the image base of the beginning-of-code section when it is loaded into
+            memory.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.ImageBase">
+            <summary>
+            The preferred address of the first byte of image when loaded into memory; must be a multiple of 64 K.
+            The default for DLLs is 0x10000000. The default for Windows CE EXEs is 0x00010000. The default for
+            Windows NT, Windows 2000, Windows XP, Windows 95, Windows 98, and Windows Me is 0x00400000.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SectionAlignment">
+            <summary>
+            The alignment (in bytes) of sections when they are loaded into memory. It must be greater than or equal
+            to FileAlignment. The default is the page size for the architecture.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.FileAlignment">
+            <summary>
+            The alignment factor (in bytes) that is used to align the raw data of sections in the image file. The
+            value should be a power of 2 between 512 and 64 K, inclusive. The default is 512. If the
+            SectionAlignment is less than the architecture's page size, then FileAlignment must match
+            SectionAlignment.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.MajorOperatingSystemVersion">
+            <summary>
+            The major version number of the required operating system.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.MinorOperatingSystemVersion">
+            <summary>
+            The minor version number of the required operating system.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.MajorImageVersion">
+            <summary>
+            The major version number of the image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.MinorImageVersion">
+            <summary>
+            The minor version number of the image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.MajorSubsystemVersion">
+            <summary>
+            The major version number of the subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.MinorSubsystemVersion">
+            <summary>
+            The minor version number of the subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.Win32VersionValue">
+            <summary>
+            Reserved, must be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfImage">
+            <summary>
+            The size (in bytes) of the image, including all headers, as the image is loaded in memory. It must be a
+            multiple of SectionAlignment.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfHeaders">
+            <summary>
+            The combined size of an MS-DOS stub, PE header, and section headers rounded up to a multiple of
+            FileAlignment.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.CheckSum">
+            <summary>
+            The image file checksum. The algorithm for computing the checksum is incorporated into IMAGHELP.DLL. The
+            following are checked for validation at load time: all drivers, any DLL loaded at boot time, and any DLL
+            that is loaded into a critical Windows process.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.Subsystem">
+            <summary>
+            The subsystem that is required to run this image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.DllCharacteristics">
+            <summary>
+            The DLL characteristics.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfStackReserve">
+            <summary>
+            The size of the stack to reserve. Only SizeOfStackCommit is committed; the rest is made available one
+            page at a time until the reserve size is reached.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfStackCommit">
+            <summary>
+            The size of the stack to commit.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfHeapReserve">
+            <summary>
+            The size of the local heap space to reserve. Only SizeOfHeapCommit is committed; the rest is made
+            available one page at a time until the reserve size is reached.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.SizeOfHeapCommit">
+            <summary>
+            The size of the local heap space to commit.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.LoaderFlags">
+            <summary>
+            Reserved, must be zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_OPTIONAL_HEADER64.NumberOfRvaAndSizes">
+            <summary>
+            The number of data-directory entries in the remainder of the optional header. Each describes a location
+            and size.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM">
+            <summary>
+            The Subsystem field of the optional header determine which Windows subsystem (if any) is required to run the
+            image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.UNKNOWN">
+            <summary>
+            An unknown subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.NATIVE">
+            <summary>
+            Device drivers and native Windows processes.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.WINDOWS_GUI">
+            <summary>
+            The Windows graphical user interface (GUI) subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.WINDOWS_CUI">
+            <summary>
+            The Windows character subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.WINDOWS_CE_OLD">
+            <summary>
+            Old Windows CE subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.OS2_CUI">
+            <summary>
+            The OS/2 character subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.POSIX_CUI">
+            <summary>
+            The Posix character subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.NATIVE_WINDOWS">
+            <summary>
+            Native Win9x driver.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.WINDOWS_CE_GUI">
+            <summary>
+            Windows CE.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.EFI_APPLICATION">
+            <summary>
+            An Extensible Firmware Interface (EFI) application.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.EFI_BOOT_SERVICE_DRIVER">
+            <summary>
+            An EFI driver with boot services.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.EFI_RUNTIME_DRIVER">
+            <summary>
+            An EFI driver with run-time services.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.EFI_ROM">
+            <summary>
+            An EFI ROM image.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.XBOX">
+            <summary>
+            XBOX.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.Win32.PEHeader.IMAGE_SUBSYSTEM.WINDOWS_BOOT_APPLICATION">
+            <summary>
+            Windows boot application.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.WindowsExecutable">
+            <summary>
+            A Windows <see cref="T:RJCP.IO.Files.Exe.FileExecutable"/>.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Files.Exe.WindowsExecutable.GetFile(System.IO.BinaryReader)">
+            <summary>
+            Gets information from the Windows Portable Executable file.
+            </summary>
+            <param name="br">The <see cref="T:System.IO.BinaryReader"/> to the file to open and read.</param>
+            <returns>
+            A <see cref="T:RJCP.IO.Files.Exe.WindowsExecutable"/> object with read information. Returns <see langword="null"/> if the file
+            cannot be interpreted.
+            </returns>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.MachineType">
+            <summary>
+            Gets the type of the machine the executable targets.
+            </summary>
+            <value>The type of the machine the executable targets.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.TargetOs">
+            <summary>
+            Gets the OS the executable targets.
+            </summary>
+            <value>The OS the executable targets.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.IsLittleEndian">
+            <summary>
+            Gets a value indicating whether this instance is little endian.
+            </summary>
+            <value><see langword="true"/> if this instance is little endian; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.IsExe">
+            <summary>
+            Gets a value indicating whether this instance is an executable.
+            </summary>
+            <value><see langword="true"/> if this instance is executable; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.IsDll">
+            <summary>
+            Gets a value indicating whether this instance is DLL.
+            </summary>
+            <value><see langword="true"/> if this instance is DLL; otherwise, <see langword="false"/>.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.ArchitectureSize">
+            <summary>
+            Gets the architecture address size for the executable binary.
+            </summary>
+            <value>The architecture address size of the executable binary.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.WordSize">
+            <summary>
+            Gets the word size for the executable binary.
+            </summary>
+            <value>The word size of the executable binary.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.Subsystem">
+            <summary>
+            Gets the Windows subsystem the binary should run on.
+            </summary>
+            <value>The Windows subsystem.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.OSVersion">
+            <summary>
+            Gets the OS Version for the PE file.
+            </summary>
+            <value>The OS version.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.ImageVersion">
+            <summary>
+            Gets the image version for the PE file.
+            </summary>
+            <value>The image version.</value>
+        </member>
+        <member name="P:RJCP.IO.Files.Exe.WindowsExecutable.SubsystemVersion">
+            <summary>
+            Gets the subsystem version for the PE file.
+            </summary>
+            <value>The subsystem version.</value>
+        </member>
+        <member name="T:RJCP.IO.Files.Exe.WindowsSubsystem">
+            <summary>
+            The detected Windows Subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.WindowsSubsystem.WindowsConsole">
+            <summary>
+            Runs using the Windows Console subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.WindowsSubsystem.WindowsGui">
+            <summary>
+            Runs using the Windows GUI subsystem.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.WindowsSubsystem.WindowsNativeDriverSys">
+            <summary>
+            A Native Windows driver (.SYS).
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Files.Exe.WindowsSubsystem.ServicesForUnix">
+            <summary>
+            Windows Posix Subsystem.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.FileSystemNodeInfo">
+            <summary>
+            Obtain detailed file information.
+            </summary>
+            <remarks>
+            This class obtains further information from the file system for the Operating System that can be used to help
+            identify the file precisely. Under windows, reparse points (softlinks and directory junctions) are considered
+            different files. You'll need to get the reparse point and iterate to find the result file and compare that.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.#ctor(RJCP.IO.Path)">
+            <summary>
+            Get detailed file information with the <see cref="T:RJCP.IO.FileSystemNodeInfo"/> class.
+            </summary>
+            <param name="path">The path to the file to get information for.</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="path"/> is <see langword="null"/>.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="path"/> is empty.</exception>
+            <exception cref="T:System.IO.FileNotFoundException"><paramref name="path"/> is not found.</exception>
+            <exception cref="T:System.PlatformNotSupportedException">Only Windows and Linux are supported.</exception>
+            <remarks>
+            This constructor will automatically resolve link targets if available. The <see cref="P:RJCP.IO.FileSystemNodeInfo.LinkTarget"/> is
+            the name of the file after resolution.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.#ctor(RJCP.IO.Path,System.Boolean)">
+            <summary>
+            Get detailed file information with the <see cref="T:RJCP.IO.FileSystemNodeInfo"/> class.
+            </summary>
+            <param name="path">The path to the file to get information for.</param>
+            <param name="resolveLink">
+            Set to <see langword="true"/> to resolve the link to the target. <see langword="false"/> to treat as its own
+            file.
+            </param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="path"/> is <see langword="null"/>.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="path"/> is empty.</exception>
+            <exception cref="T:System.IO.FileNotFoundException"><paramref name="path"/> is not found.</exception>
+            <exception cref="T:System.PlatformNotSupportedException">Only Windows and Linux are supported.</exception>
+            <remarks>
+            The <see cref="P:RJCP.IO.FileSystemNodeInfo.LinkTarget"/> is the name of the final file if <paramref name="resolveLink"/> is <see langword="true"/>,
+            else it is the link pointed to this path if it's a symbolic link (which may be another symbolic link).
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.#ctor(System.String)">
+            <summary>
+            Get detailed file information with the <see cref="T:RJCP.IO.FileSystemNodeInfo"/> class.
+            </summary>
+            <param name="path">The path to the file to get information for.</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="path"/> is <see langword="null"/>.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="path"/> is empty.</exception>
+            <exception cref="T:System.IO.FileNotFoundException"><paramref name="path"/> is not found.</exception>
+            <exception cref="T:System.PlatformNotSupportedException">Only Windows and Linux are supported.</exception>
+            <remarks>
+            This constructor will automatically resolve link targets if available. The <see cref="P:RJCP.IO.FileSystemNodeInfo.LinkTarget"/> is
+            the name of the file after resolution.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.#ctor(System.String,System.Boolean)">
+            <summary>
+            Get detailed file information with the <see cref="T:RJCP.IO.FileSystemNodeInfo"/> class.
+            </summary>
+            <param name="path">The path to the file to get information for.</param>
+            <param name="resolveLink">
+            Set to <see langword="true"/> to resolve the link to the target. <see langword="false"/> to treat as its own
+            file.
+            </param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="path"/> is <see langword="null"/>.</exception>
+            <exception cref="T:System.ArgumentException"><paramref name="path"/> is empty.</exception>
+            <exception cref="T:System.IO.FileNotFoundException"><paramref name="path"/> is not found.</exception>
+            <exception cref="T:System.PlatformNotSupportedException">Only Windows and Linux are supported.</exception>
+            <remarks>
+            The <see cref="P:RJCP.IO.FileSystemNodeInfo.LinkTarget"/> is the name of the final file if <paramref name="resolveLink"/> is <see langword="true"/>,
+            else it is the link pointed to this path if it's a symbolic link (which may be another symbolic link).
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystemNodeInfo.Path">
+            <summary>
+            The fully qualified path for the file being queried.
+            </summary>
+            <value>The fully qualified path for the file being queried.</value>
+        </member>
+        <member name="P:RJCP.IO.FileSystemNodeInfo.LinkTarget">
+            <summary>
+            If this is a reparse point, get the path of the target.
+            </summary>
+            <value>The link target path.</value>
+            <remarks>
+            If this value is <see langword="null"/> or empty, then this is not a reparse point, or it is not known.
+            Otherwise, this is the full path to the file (it may not be the canonical path, but is the one resolved
+            through parsing links). On Linux, if a part of the path is a symbolic link, then this is not resolved,
+            only the final path.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystemNodeInfo.Type">
+            <summary>
+            Gets the type of the information obtained.
+            </summary>
+            <value>The type of information obtained.</value>
+            <remarks>This can help with a description of how reliable the comparison between objects can be.</remarks>
+        </member>
+        <member name="P:RJCP.IO.FileSystemNodeInfo.Extended">
+            <summary>
+            Gets the extended information for the file. This is Operating System specific.
+            </summary>
+            <value>
+            The extended file information that is available for the file. The value returned may be
+            <see langword="null"/> if there is no further information.
+            </value>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object"/> is equal to this instance.
+            </summary>
+            <param name="obj">The object to compare with the current object.</param>
+            <returns>
+            <see langword="true"/> if the specified <see cref="T:System.Object"/> is equal to this instance; otherwise,
+            <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.Equals(RJCP.IO.FileSystemNodeInfo)">
+            <summary>
+            Indicates whether the current object is equal to another object of the same type.
+            </summary>
+            <param name="other">An object to compare with this object.</param>
+            <returns>
+            <see langword="true"/> if the current object is equal to the <paramref name="other"/> parameter; otherwise,
+            <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.GetHashCode">
+            <summary>
+            Returns a hash code for this instance.
+            </summary>
+            <returns>
+            A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.op_Equality(RJCP.IO.FileSystemNodeInfo,RJCP.IO.FileSystemNodeInfo)">
+            <summary>
+            Implements the equality operator.
+            </summary>
+            <param name="info1">The first object being compared.</param>
+            <param name="info2">The second object being compared.</param>
+            <returns>The result of the operator, if the two objects are equal.</returns>
+        </member>
+        <member name="M:RJCP.IO.FileSystemNodeInfo.op_Inequality(RJCP.IO.FileSystemNodeInfo,RJCP.IO.FileSystemNodeInfo)">
+            <summary>
+            Implements the inequality operator.
+            </summary>
+            <param name="info1">The first object being compared.</param>
+            <param name="info2">The second object being compared.</param>
+            <returns>The result of the operator, if the two objects are not equal.</returns>
+        </member>
+        <member name="T:RJCP.IO.IFileSystemExtended">
+            <summary>
+            The interface that classes inherit for providing extended information.
+            </summary>
+            <remarks>
+            See <see cref="P:RJCP.IO.FileSystemNodeInfo.Extended"/> which is the property that exposes extended information.
+            </remarks>
+        </member>
+        <member name="T:RJCP.IO.Internal.PathStack">
+            <summary>
+            A Path stack, representing each path element.
+            </summary>
+            <remarks>
+            This class is intended to only be used for classes deriving from <see cref="T:RJCP.IO.Path"/>, as it has almost no checks
+            on the input to make it as fast as possible.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.Internal.PathStack.InitializeEmpty">
+            <summary>
+            Initializes the path stack to be empty, no node elements.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Internal.PathStack.InitializeRoot">
+            <summary>
+            Initializes the path to be the root path.
+            </summary>
+            <remarks>The only element is an empty path element, indicating the leaf node is a directory.</remarks>
+        </member>
+        <member name="M:RJCP.IO.Internal.PathStack.Initialize(System.String)">
+            <summary>
+            Initializes the path to be a single node.
+            </summary>
+            <param name="root">The name of the root node.</param>
+        </member>
+        <member name="M:RJCP.IO.Internal.PathStack.Initialize(System.Collections.Generic.IList{System.String})">
+            <summary>
+            Initializes the path stack to be the stack given.
+            </summary>
+            <param name="stack">The stack to initialize as.</param>
+            <remarks>
+            This stack is made as a reference copy only. The parameter <paramref name="stack"/> should not be modified
+            after assigning to this property, else undefined behaviour can occur.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.Internal.PathStack.Initialize(RJCP.IO.Internal.PathStack)">
+            <summary>
+            Initializes the specified stack from another <see cref="T:RJCP.IO.Internal.PathStack"/> object.
+            </summary>
+            <param name="stack">The stack to initialize.</param>
+            <remarks>As path stacks are expected to be immutable, a reference only copy is made.</remarks>
+        </member>
+        <member name="M:RJCP.IO.Internal.PathStack.InitializeTrimmed(RJCP.IO.Internal.PathStack)">
+            <summary>
+            Initializes the specified stack from another <see cref="T:RJCP.IO.Internal.PathStack"/> removing the last element.
+            </summary>
+            <param name="stack">The stack to initialize from.</param>
+        </member>
+        <member name="P:RJCP.IO.Internal.PathStack.Count">
+            <summary>
+            Gets the number of elements (including the leaf element also if it's empty) in the path stack.
+            </summary>
+            <value>The number of elements (including the leaf element also if it's empty) in the path stack.</value>
+        </member>
+        <member name="P:RJCP.IO.Internal.PathStack.Item(System.Int32)">
+            <summary>
+            Gets the path node <see cref="T:System.String"/> at the specified index.
+            </summary>
+            <param name="index">The index.</param>
+            <returns>The path node at the specified index.</returns>
+        </member>
+        <member name="P:RJCP.IO.Internal.PathStack.Stack">
+            <summary>
+            Gets the read-only stack reference.
+            </summary>
+            <value>The stack reference.</value>
+        </member>
+        <member name="M:RJCP.IO.Internal.PathStack.TrimmedLength">
+            <summary>
+            Gets the number of path nodes, with the last node trimmed if it is empty.
+            </summary>
+            <returns>The number of path nodes.</returns>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32">
+            <content>Contains the <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/> nested type.</content>
+            <content>Contains the <see cref="T:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags"/> nested type.</content>
+            <content>Contains the <see cref="T:RJCP.IO.Native.Win32.Kernel32.CreationDisposition"/> nested type.</content>
+            <content>Contains the <see cref="T:RJCP.IO.Native.Win32.Kernel32.FileShare"/> nested type.</content>
+            <content>
+            Contains the <see cref="T:RJCP.IO.Native.Win32.Kernel32.SECURITY_IMPERSONATION_LEVEL"/> nested type.
+            </content>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK">
+            <summary>
+            The ACCESS_MASK type is a bit mask that specifies a set of access rights in the access mask of an access
+            control entry.
+            </summary>
+            <remarks>
+            Quite well described here:
+            http://blogs.msdn.com/b/openspecification/archive/2010/04/01/about-the-access-mask-structure.aspx.
+            </remarks>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.GenericRightsMask">
+            <summary>
+            Bits 28-31.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecialRightsMask">
+            <summary>
+            Bits 24-27.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRightsMask">
+            <summary>
+            Bits 16-23.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecificRightsMask">
+            <summary>
+            Bits 0-15.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.#ctor(System.UInt32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/> struct.
+            </summary>
+            <param name="value">The value for the <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.</param>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecialRight.ACCESS_SYSTEM_SECURITY">
+            <summary>
+            It is used to indicate access to a system access control list (SACL). This type of access requires
+            the calling process to have the SE_SECURITY_NAME (Manage auditing and security log) privilege. If
+            this flag is set in the access mask of an audit access ACE (successful or unsuccessful access), the
+            SACL access will be audited.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecialRight.MAXIMUM_ALLOWED">
+            <summary>
+            Maximum allowed.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight">
+            <summary>
+            Contains the object's standard access rights.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.DELETE">
+            <summary>
+            Delete access.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.READ_CONTROL">
+            <summary>
+            Read access to the owner, group, and discretionary access control list (DACL) of the security
+            descriptor.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.WRITE_DAC">
+            <summary>
+            Write access to the DACL.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.WRITE_OWNER">
+            <summary>
+            Write access to owner.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.SYNCHRONIZE">
+            <summary>
+            Synchronize access.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.STANDARD_RIGHTS_READ">
+            <summary>
+            See also <see cref="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.READ_CONTROL"/>
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.STANDARD_RIGHTS_WRITE">
+            <summary>
+            See also <see cref="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.READ_CONTROL"/>
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.STANDARD_RIGHTS_EXECUTE">
+            <summary>
+            See also <see cref="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight.READ_CONTROL"/>
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecificRight">
+            <summary>
+            Contains the access mask specific to the object type associated with the mask.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecificRight.SPECIFIC_RIGHTS_ALL">
+            <summary>
+            The bit mask that covers specific rights.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopGenericRight">
+            <summary>
+            The following are the generic access rights for a desktop object contained in the interactive window
+            station of the user's logon session.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight">
+            <summary>
+            Contains the access mask specific to the Desktop associated with the mask.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_ALL_ACCESS">
+            <summary>
+            The bit mask that covers all possible access rights for the desktop.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_CREATEMENU">
+            <summary>
+            Required to create a menu on the desktop.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_ENUMERATE">
+            <summary>
+            Required for the desktop to be enumerated.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_HOOKCONTROL">
+            <summary>
+            Required to establish any of the window hooks.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_JOURNALPLAYBACK">
+            <summary>
+            Required to perform journal playback on a desktop.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_JOURNALRECORD">
+            <summary>
+            Required to perform journal recording on a desktop.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_READOBJECTS">
+            <summary>
+            Required to read objects on the desktop.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_CREATEWINDOW">
+            <summary>
+            Required to create a window on the desktop.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_SWITCHDESKTOP">
+            <summary>
+            Required to activate the desktop using the SwitchDesktop function.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRight.DESKTOP_WRITEOBJECTS">
+            <summary>
+            Required to write objects on the desktop.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.InteractiveWindowStationGenericRight">
+            <summary>
+            Generic access rights for the interactive window station object, which is the window station assigned to
+            the logon session of the interactive user.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.NonInteractiveWindowStationGenericRight">
+            <summary>
+            Generic access rights for a non-interactive window station object. The system assigns non-interactive
+            window stations to all logon sessions other than that of the interactive user.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight">
+            <summary>
+            Contains the access mask specific to the Window Station associated with the mask.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_ALL_ACCESS">
+            <summary>
+            The bit mask that covers all possible access rights for the window station.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_ACCESSCLIPBOARD">
+            <summary>
+            Required to use the clipboard.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_ACCESSGLOBALATOMS">
+            <summary>
+            Required to manipulate global atoms.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_CREATEDESKTOP">
+            <summary>
+            Required to create new desktop objects on the window station.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_ENUMDESKTOPS">
+            <summary>
+            Required to enumerate existing desktop objects.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_ENUMERATE">
+            <summary>
+            Required for the window station to be enumerated.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_EXITWINDOWS">
+            <summary>
+            Required to successfully call the ExitWindows or ExitWindowsEx function Window stations can be
+            shared by users and this access type can prevent other users of a window station from logging off
+            the window station owner.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_READATTRIBUTES">
+            <summary>
+            Required to read the attributes of a window station object. This attribute includes color settings
+            and other global window station properties.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_READSCREEN">
+            <summary>
+            Required to access screen contents.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRight.WINSTA_WRITEATTRIBUTES">
+            <summary>
+            Required to modify the attributes of a window station object. The attributes include color settings
+            and other global window station properties.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.Value">
+            <summary>
+            Gets the ACCESS_MASK as a 32-bit unsigned integer.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.AsInt32">
+            <summary>
+            Gets the ACCESS_MASK as a 32-bit signed integer.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.GenericRights">
+            <summary>
+            Gets the generic rights of this value.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecialRights">
+            <summary>
+            Gets the special rights of this value.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRights">
+            <summary>
+            Gets the standard rights of this value.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecificRights">
+            <summary>
+            Gets the specific rights of this value.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.DesktopSpecificRights">
+            <summary>
+            Gets the specific rights of this value for desktops.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.InteractiveWindowStationGenericRights">
+            <summary>
+            Gets the generic rights of this value for interactive window stations.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.NonInteractiveWindowStationGenericRights">
+            <summary>
+            Gets the generic rights of this value for non-interactive window stations.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.WindowStationSpecificRights">
+            <summary>
+            Gets the specific rights of this value for window stations.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.op_Implicit(System.Int32)~RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK">
+            <summary>
+            Converts an <see cref="T:System.Int32"/> into an <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.
+            </summary>
+            <param name="value">The value of the ACCESS_MASK.</param>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.op_Explicit(RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK)~System.Int32">
+            <summary>
+            Converts an <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/> into an <see cref="T:System.Int32"/>.
+            </summary>
+            <param name="value">The value of the ACCESS_MASK.</param>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.op_Implicit(System.UInt32)~RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK">
+            <summary>
+            Converts an <see cref="T:System.UInt32"/> into an <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.
+            </summary>
+            <param name="value">The value of the ACCESS_MASK.</param>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.op_Implicit(RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK)~System.UInt32">
+            <summary>
+            Converts an <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/> into an <see cref="T:System.UInt32"/>.
+            </summary>
+            <param name="value">The value of the ACCESS_MASK.</param>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.op_Implicit(RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight)~RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK">
+            <summary>
+            Converts a <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.StandardRight"/> to an <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.
+            </summary>
+            <param name="value">The value for the <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.</param>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.op_Implicit(RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.GenericRight)~RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK">
+            <summary>
+            Converts a <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.GenericRight"/> to an <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.
+            </summary>
+            <param name="value">The value for the <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.</param>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.op_Implicit(RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecificRight)~RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK">
+            <summary>
+            Converts a <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.SpecificRight"/> to an <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.
+            </summary>
+            <param name="value">The value for the <see cref="T:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK"/>.</param>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.ToString">
+            <inheritdoc/>
+        </member>
+        <member name="M:RJCP.IO.Native.Win32.Kernel32.ACCESS_MASK.ToString(System.String,System.IFormatProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags">
+            <summary>
+            File attributes, flags, and security settings that are passed to the CreateFile method.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_ATTRIBUTE_ARCHIVE">
+            <summary>
+            A file or directory that is an archive file or directory. Applications typically use this attribute to
+            mark files for backup or removal.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_ATTRIBUTE_ENCRYPTED">
+            <summary>
+            A file or directory that is encrypted. For a file, all data streams in the file are encrypted. For a
+            directory, encryption is the default for newly created files and subdirectories.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_ATTRIBUTE_HIDDEN">
+            <summary>
+            The file or directory is hidden. It is not included in an ordinary directory listing.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_ATTRIBUTE_NORMAL">
+            <summary>
+            A file that does not have other attributes set. This attribute is valid only when used alone.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_ATTRIBUTE_OFFLINE">
+            <summary>
+            The data of a file is not available immediately. This attribute indicates that the file data is
+            physically moved to offline storage. This attribute is used by Remote Storage, which is the hierarchical
+            storage management software. Applications should not arbitrarily change this attribute.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_ATTRIBUTE_READONLY">
+            <summary>
+            A file that is read-only. Applications can read the file, but cannot write to it or delete it. This
+            attribute is not honored on directories.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_ATTRIBUTE_SYSTEM">
+            <summary>
+            A file or directory that the operating system uses a part of, or uses exclusively.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_ATTRIBUTE_TEMPORARY">
+            <summary>
+            A file that is being used for temporary storage. File systems avoid writing data back to mass storage if
+            sufficient cache memory is available, because typically, an application deletes a temporary file after
+            the handle is closed. In that scenario, the system can entirely avoid writing the data. Otherwise, the
+            data is written after the handle is closed.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_BACKUP_SEMANTICS">
+            <summary>
+            The file is being opened or created for a backup or restore operation. The system ensures that the
+            calling process overrides file security checks when the process has SE_BACKUP_NAME and SE_RESTORE_NAME
+            privileges. For more information, see Changing Privileges in a Token. You must set this flag to obtain a
+            handle to a directory. A directory handle can be passed to some functions instead of a file handle. For
+            more information, see the Remarks section.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_DELETE_ON_CLOSE">
+            <summary>
+            The file is to be deleted immediately after all of its handles are closed, which includes the specified
+            handle and any other open or duplicated handles. If there are existing open handles to a file, the call
+            fails unless they were all opened with the <see cref="F:RJCP.IO.Native.Win32.Kernel32.FileShare.FILE_SHARE_DELETE"/> share mode.
+            Subsequent open requests for the file fail, unless the <see cref="F:RJCP.IO.Native.Win32.Kernel32.FileShare.FILE_SHARE_DELETE"/> share
+            mode is specified.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_NO_BUFFERING">
+            <summary>
+            The file or device is being opened with no system caching for data reads and writes. This flag does not
+            affect hard disk caching or memory mapped files. There are strict requirements for successfully working
+            with files opened with CreateFile using the <see cref="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_NO_BUFFERING"/> flag.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_OPEN_NO_RECALL">
+            <summary>
+            The file data is requested, but it should continue to be located in remote storage. It should not be
+            transported back to local storage. This flag is for use by remote storage systems.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_OPEN_REPARSE_POINT">
+            <summary>
+            Normal reparse point processing will not occur; CreateFile will attempt to open the reparse point. When
+            a file is opened, a file handle is returned, whether or not the filter that controls the reparse point
+            is operational. This flag cannot be used with the <see cref="F:RJCP.IO.Native.Win32.Kernel32.CreationDisposition.CREATE_ALWAYS"/> flag.
+            If the file is not a reparse point, then this flag is ignored. For more information, see the Remarks
+            section.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_OVERLAPPED">
+            <summary>
+            The file or device is being opened or created for asynchronous I/O. When subsequent I/O operations are
+            completed on this handle, the event specified in the OVERLAPPED structure will be set to the signaled
+            state. If this flag is specified, the file can be used for simultaneous read and write operations. If
+            this flag is not specified, then I/O operations are serialized, even if the calls to the read and write
+            functions specify an OVERLAPPED structure.For information about considerations when using a file handle
+            created with this flag, see the Synchronous and Asynchronous I/O Handles section of this topic.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_POSIX_SEMANTICS">
+            <summary>
+            Access will occur according to POSIX rules. This includes allowing multiple files with names, differing
+            only in case, for file systems that support that naming. Use care when using this option, because files
+            created with this flag may not be accessible by applications that are written for MS-DOS or 16-bit
+            Windows.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_RANDOM_ACCESS">
+            <summary>
+            Access is intended to be random. The system can use this as a hint to optimize file caching. This flag
+            has no effect if the file system does not support cached I/O and <see cref="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_NO_BUFFERING"/>.
+            For more information, see the Caching Behavior section of this topic.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_SESSION_AWARE">
+            <summary>
+            The file or device is being opened with session awareness. If this flag is not specified, then
+            per-session devices (such as a redirected USB device) cannot be opened by processes running in session
+            0. This flag has no effect for callers not in session 0. This flag is supported only on server editions
+            of Windows.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_SEQUENTIAL_SCAN">
+            <summary>
+            Access is intended to be sequential from beginning to end. The system can use this as a hint to optimize
+            file caching. This flag should not be used if read-behind (that is, reverse scans) will be used. This
+            flag has no effect if the file system does not support cached I/O and
+            <see cref="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_NO_BUFFERING"/>. For more information, see the Caching Behavior section of this
+            topic.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.FILE_FLAG_WRITE_THROUGH">
+            <summary>
+            Write operations will not go through any intermediate cache, they will go directly to disk. For
+            additional information, see the Caching Behavior section of this topic.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.SECURITY_SQOS_PRESENT">
+            <summary>
+            When this flag is present, one or more other flags ending with Security may also be specified.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.SECURITY_ANONYMOUS">
+            <summary>
+            Impersonates a client at the Anonymous impersonation level.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.SECURITY_CONTEXT_TRACKING">
+            <summary>
+            The security tracking mode is dynamic. If this flag is not specified, the security tracking mode is
+            static.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.SECURITY_DELEGATION">
+            <summary>
+            Impersonates a client at the Delegation impersonation level.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.SECURITY_EFFECTIVE_ONLY">
+            <summary>
+            Only the enabled aspects of the client's security context are available to the server. If you do not
+            specify this flag, all aspects of the client's security context are available. This allows the client to
+            limit the groups and privileges that a server can use while impersonating the client.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.SECURITY_IDENTIFICATION">
+            <summary>
+            Impersonates a client at the Identification impersonation level.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.SECURITY_IMPERSONATION">
+            <summary>
+            Impersonate a client at the impersonation level. This is the default behavior if no other flags are
+            specified along with the <see cref="F:RJCP.IO.Native.Win32.Kernel32.CreateFileFlags.SECURITY_SQOS_PRESENT"/> flag.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.CreationDisposition">
+            <summary>
+            Describes an action to take on a file or device that exists or does not exist.
+            </summary>
+            <remarks>These are flags to pass to the CreateFile method's dwCreationDisposition parameter.</remarks>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreationDisposition.CREATE_NEW">
+            <summary>
+            Creates a new file. The function fails if a specified file exists.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreationDisposition.CREATE_ALWAYS">
+            <summary>
+            Creates a new file, always. If a file exists, the function overwrites the file, clears the existing
+            attributes, combines the specified file attributes, and flags with FILE_ATTRIBUTE_ARCHIVE, but does not
+            set the security descriptor that the SECURITY_ATTRIBUTES structure specifies.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreationDisposition.OPEN_EXISTING">
+            <summary>
+            Opens a file. The function fails if the file does not exist.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreationDisposition.OPEN_ALWAYS">
+            <summary>
+            Opens a file, always. If a file does not exist, the function creates a file as if dwCreationDisposition
+            is CREATE_NEW.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.CreationDisposition.TRUNCATE_EXISTING">
+            <summary>
+            Opens a file and truncates it so that its size is 0 (zero) bytes. The function fails if the file does
+            not exist. The calling process must open the file with the GENERIC_WRITE access right.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags">
+            <summary>
+            File attributes, flags, and security settings that are passed to the CreateFile method.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_READONLY">
+            <summary>
+            A file that is read-only. Applications can read the file, but cannot write to it or delete it. This
+            attribute is not honored on directories. For more information, see You cannot view or change the
+            Read-only or the System attributes of folders in Windows Server 2003, in Windows XP, in Windows Vista or
+            in Windows 7
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_HIDDEN">
+            <summary>
+            The file or directory is hidden. It is not included in an ordinary directory listing.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_SYSTEM">
+            <summary>
+            A file or directory that the operating system uses a part of, or uses exclusively.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_DIRECTORY">
+            <summary>
+            The handle that identifies a directory.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_ARCHIVE">
+            <summary>
+            A file or directory that is an archive file or directory. Applications typically use this attribute to
+            mark files for backup or removal.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_DEVICE">
+            <summary>
+            This value is reserved for system use.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_NORMAL">
+            <summary>
+            A file that does not have other attributes set. This attribute is valid only when used alone.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_TEMPORARY">
+            <summary>
+            A file that is being used for temporary storage. File systems avoid writing data back to mass storage if
+            sufficient cache memory is available, because typically, an application deletes a temporary file after
+            the handle is closed. In that scenario, the system can entirely avoid writing the data. Otherwise, the
+            data is written after the handle is closed.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_SPARSE_FILE">
+            <summary>
+            A file that is a sparse file.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_REPARSE_POINT">
+            <summary>
+            A file or directory that has an associated reparse point, or a file that is a symbolic link.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_COMPRESSED">
+            <summary>
+            A file or directory that is compressed. For a file, all of the data in the file is compressed. For a
+            directory, compression is the default for newly created files and subdirectories.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_OFFLINE">
+            <summary>
+            The data of a file is not available immediately. This attribute indicates that the file data is
+            physically moved to offline storage. This attribute is used by Remote Storage, which is the hierarchical
+            storage management software. Applications should not arbitrarily change this attribute.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_NOT_CONTENT_INDEXED">
+            <summary>
+            The file or directory is not to be indexed by the content indexing service.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_ENCRYPTED">
+            <summary>
+            A file or directory that is encrypted. For a file, all data streams in the file are encrypted. For a
+            directory, encryption is the default for newly created files and subdirectories.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_INTEGRITY_STREAM">
+            <summary>
+            The directory or user data stream is configured with integrity (only supported on ReFS volumes). It is
+            not included in an ordinary directory listing. The integrity setting persists with the file if it's
+            renamed. If a file is copied the destination file will have integrity set if either the source file or
+            destination directory have integrity set. Windows Server 2008 R2, Windows 7, Windows Server 2008,
+            Windows Vista, Windows Server 2003 and Windows XP: This flag is not supported until Windows Server 2012.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_VIRTUAL">
+            <summary>
+            This value is reserved for system use.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_NO_SCRUB_DATA">
+            <summary>
+            The user data stream not to be read by the background data integrity scanner (AKA scrubber). When set on
+            a directory it only provides inheritance. This flag is only supported on Storage Spaces and ReFS
+            volumes. It is not included in an ordinary directory listing. Windows Server 2008 R2, Windows 7, Windows
+            Server 2008, Windows Vista, Windows Server 2003 and Windows XP: This flag is not supported until Windows
+            8 and Windows Server 2012.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_EA">
+            <summary>
+            A file or directory with extended attributes. IMPORTANT: This constant is for internal use only.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_PINNED">
+            <summary>
+            This attribute indicates user intent that the file or directory should be kept fully present locally
+            even when not being actively accessed. This attribute is for use with hierarchical storage management
+            software.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_UNPINNED">
+            <summary>
+            This attribute indicates that the file or directory should not be kept fully present locally except when
+            being actively accessed. This attribute is for use with hierarchical storage management software.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_RECALL_ON_OPEN">
+            <summary>
+            This attribute only appears in directory enumeration classes (FILE_DIRECTORY_INFORMATION,
+            FILE_BOTH_DIR_INFORMATION, etc.). When this attribute is set, it means that the file or directory has no
+            physical representation on the local system; the item is virtual. Opening the item will be more
+            expensive than normal, e.g. it will cause at least some of it to be fetched from a remote store.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileAttributeFlags.FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS">
+            <summary>
+            When this attribute is set, it means that the file or directory is not fully present locally. For a file
+            that means that not all of its data is on local storage (e.g. it may be sparse with some data still in
+            remote storage). For a directory it means that some of the directory contents are being virtualized from
+            another location. Reading the file / enumerating the directory will be more expensive than normal, e.g.
+            it will cause at least some of the file/directory content to be fetched from a remote store. Only
+            kernel-mode callers can set this bit. File system mini filters below the 180000 – 189999 altitude range
+            (FSFilter HSM Load Order Group) must not issue targeted cached reads or writes to files that have this
+            attribute set.This could lead to cache pollution and potential file corruption.For more information, see
+            Handling placeholders.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileShare.None">
+            <summary>
+            Prevents other processes from opening a file or device if they request delete, read, or write access.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileShare.FILE_SHARE_READ">
+            <summary>
+            Enables subsequent open operations on an object to request read access. Otherwise, other processes
+            cannot open the object if they request read access. If this flag is not specified, but the object has
+            been opened for read access, the function fails.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileShare.FILE_SHARE_WRITE">
+            <summary>
+            Enables subsequent open operations on an object to request write access. Otherwise, other processes
+            cannot open the object if they request write access. If this flag is not specified, but the object has
+            been opened for write access, the function fails.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.FileShare.FILE_SHARE_DELETE">
+            <summary>
+            Enables subsequent open operations on an object to request delete access. Otherwise, other processes
+            cannot open the object if they request delete access. If this flag is not specified, but the object has
+            been opened for delete access, the function fails.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Generic.ReparseTag">
+            <summary>
+            Reparse point tag. Must be a Microsoft reparse point tag.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Generic.ReparseDataLength">
+            <summary>
+            Size, in bytes, of the data after the Reserved member. This can be calculated by: (4 * sizeof(ushort)) +
+            SubstituteNameLength + PrintNameLength + (namesAreNullTerminated ? 2 * sizeof(char) : 0);
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Generic.PathBuffer">
+            <summary>
+            Space filler, to be the same size as the other structures.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_SymbolicLink.ReparseTag">
+            <summary>
+            Reparse point tag. Must be a Microsoft reparse point tag.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_SymbolicLink.ReparseDataLength">
+            <summary>
+            Size, in bytes, of the data after the Reserved member. This can be calculated by: (4 * sizeof(ushort)) +
+            SubstituteNameLength + PrintNameLength + (namesAreNullTerminated ? 2 * sizeof(char) : 0);
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_SymbolicLink.SubstituteNameOffset">
+            <summary>
+            Offset, in bytes, of the substitute name string in the PathBuffer array.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_SymbolicLink.SubstituteNameLength">
+            <summary>
+            Length, in bytes, of the substitute name string. If this string is null-terminated, SubstituteNameLength
+            does not include space for the null character.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_SymbolicLink.PrintNameOffset">
+            <summary>
+            Offset, in bytes, of the print name string in the PathBuffer array.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_SymbolicLink.PrintNameLength">
+            <summary>
+            Length, in bytes, of the print name string. If this string is null-terminated, PrintNameLength does not
+            include space for the null character.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_SymbolicLink.PathBuffer">
+            <summary>
+            A buffer containing the unicode-encoded path string. The path string contains the substitute name string
+            and print name string.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Junction.ReparseTag">
+            <summary>
+            Reparse point tag. Must be a Microsoft reparse point tag.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Junction.ReparseDataLength">
+            <summary>
+            Size, in bytes, of the data after the Reserved member. This can be calculated by: (4 * sizeof(ushort)) +
+            SubstituteNameLength + PrintNameLength + (namesAreNullTerminated ? 2 * sizeof(char) : 0);
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Junction.SubstituteNameOffset">
+            <summary>
+            Offset, in bytes, of the substitute name string in the PathBuffer array.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Junction.SubstituteNameLength">
+            <summary>
+            Length, in bytes, of the substitute name string. If this string is null-terminated, SubstituteNameLength
+            does not include space for the null character.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Junction.PrintNameOffset">
+            <summary>
+            Offset, in bytes, of the print name string in the PathBuffer array.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Junction.PrintNameLength">
+            <summary>
+            Length, in bytes, of the print name string. If this string is null-terminated, PrintNameLength does not
+            include space for the null character.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.REPARSE_DATA_BUFFER_Junction.PathBuffer">
+            <summary>
+            A buffer containing the unicode-encoded path string. The path string contains the substitute name string
+            and print name string.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Native.Win32.Kernel32.SECURITY_IMPERSONATION_LEVEL">
+            <summary>
+            Contains values that specify security impersonation levels. Security impersonation levels govern the degree to which a server process can act on behalf of a client process.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.SECURITY_IMPERSONATION_LEVEL.SecurityAnonymous">
+            <summary>
+            The server process cannot obtain identification information about the client, and it cannot impersonate the client. It is defined with no value given, and thus, by ANSI C rules, defaults to a value of zero.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.SECURITY_IMPERSONATION_LEVEL.SecurityIdentification">
+            <summary>
+            The server process can obtain information about the client, such as security identifiers and privileges, but it cannot impersonate the client. This is useful for servers that export their own objects, for example, database products that export tables and views. Using the retrieved client-security information, the server can make access-validation decisions without being able to use other services that are using the client's security context.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.SECURITY_IMPERSONATION_LEVEL.SecurityImpersonation">
+            <summary>
+            The server process can impersonate the client's security context on its local system. The server cannot impersonate the client on remote systems.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.SECURITY_IMPERSONATION_LEVEL.SecurityDelegation">
+            <summary>
+            The server process can impersonate the client's security context on remote systems.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.Native.Win32.Kernel32.INVALID_HANDLE_VALUE">
+            <summary>
+            Constant for invalid handle value.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.NodeInfoType">
+            <summary>
+            The type of <see cref="T:RJCP.IO.FileSystemNodeInfo"/>.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.NodeInfoType.None">
+            <summary>
+            No file system information available.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.NodeInfoType.WindowsExtended">
+            <summary>
+            Using Windows Extended information.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.NodeInfoType.WindowsFileInfo">
+            <summary>
+            Using Windows Default information.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.NodeInfoType.MonoUnix">
+            <summary>
+            Using Mono.Unix or Mono runtime.
+            </summary>
+        </member>
+        <member name="F:RJCP.IO.NodeInfoType.Other">
+            <summary>
+            Using default information.
+            </summary>
+        </member>
+        <member name="T:RJCP.IO.Path">
+            <summary>
+            A representation of a file system path that is operating system agnostic.
+            </summary>
+        </member>
+        <member name="P:RJCP.IO.Path.RootVolume">
+            <summary>
+            Gets the root volume.
+            </summary>
+            <value>The root volume.</value>
+            <remarks>
+            This is the root volume for the path, or the drive letter, depending on the Operating System.
+            </remarks>
+        </member>
+        <member name="P:RJCP.IO.Path.IsPinned">
+            <summary>
+            Gets or sets a value indicating whether the path is pinned.
+            </summary>
+            <value>Returns <see langword="true"/> if this instance is pinned; otherwise, <see langword="false"/>.</value>
+            <remarks>A pinned path is one that is relative to the root of the file system.</remarks>
+        </member>
+        <member name="M:RJCP.IO.Path.ToPath(System.String)">
+            <summary>
+            Converts a string to a <see cref="T:RJCP.IO.Path"/> object, based on the current Operating System.
+            </summary>
+            <param name="path">The path to parse.</param>
+            <returns>A <see cref="T:RJCP.IO.Path"/> object that can be manipulated.</returns>
+            <exception cref="T:System.PlatformNotSupportedException">
+            The platform is not supported. To create a Path object, instantiate the object directly. See
+            <see cref="T:RJCP.IO.WindowsPath"/>.
+            </exception>
+            <remarks>
+            Converts the string path to a path based on the current operating system. The resultant path is
+            automatically normalized.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.Path.CreatePath(System.String)">
+            <summary>
+            Creates the path. To be implemented by the classes deriving from this abstract class.
+            </summary>
+            <param name="path">The path that is to be parsed.</param>
+            <returns>
+            A parsed path, given as a <see cref="T:RJCP.IO.Path"/> object, specific for the Operating System this class
+            represents.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.Path.Append(System.String)">
+            <summary>
+            Appends the specified path to the current path.
+            </summary>
+            <param name="path">The path element to append.</param>
+            <returns>
+            A parsed path, given as a <see cref="T:RJCP.IO.Path"/> object, specific for the Operating System this class
+            represents.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.Path.Append(RJCP.IO.Path)">
+            <summary>
+            Appends the specified path to the current path.
+            </summary>
+            <param name="path">The path object to append to this object.</param>
+            <returns>The appended <see cref="T:RJCP.IO.Path"/>.</returns>
+        </member>
+        <member name="M:RJCP.IO.Path.GetRelative(System.String)">
+            <summary>
+            Gets the relative path given a base path.
+            </summary>
+            <param name="basePath">The base path, which will be used to get the relative path.</param>
+            <returns>A new <see cref="T:RJCP.IO.Path"/> that is relative to the <paramref name="basePath"/>.</returns>
+        </member>
+        <member name="M:RJCP.IO.Path.GetRelative(RJCP.IO.Path)">
+            <summary>
+            Gets the relative path given a base path.
+            </summary>
+            <param name="basePath">The base path, which will be used to get the relative path.</param>
+            <returns>A new <see cref="T:RJCP.IO.Path"/> that is relative to the <paramref name="basePath"/>.</returns>
+        </member>
+        <member name="M:RJCP.IO.Path.GetParent">
+            <summary>
+            Gets the parent of the current path.
+            </summary>
+            <returns>The new parent of this path, or the root volume.</returns>
+        </member>
+        <member name="M:RJCP.IO.Path.Trim">
+            <summary>
+            Trims the trailing folder character, if one exists.
+            </summary>
+            <returns>A new <see cref="T:RJCP.IO.Path"/> object with the trailing path trimmed.</returns>
+            <remarks>
+            If the path ends with a directory separator character, it is removed, unless it would make the path from
+            being an absolute path, to a relative path, in which case it is not removed.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.Path.IsTrimmed">
+            <summary>
+            Determines whether this instance is trimmed.
+            </summary>
+            <returns>
+            Returns <see langword="true"/> if this path is trimmed; otherwise, <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="P:RJCP.IO.Path.PathStack">
+            <summary>
+            Gets the path stack.
+            </summary>
+            <value>The path stack representing each folder and leaf node in the path.</value>
+        </member>
+        <member name="T:RJCP.IO.UnixPath">
+            <summary>
+            Represents a parsed Posix path.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.UnixPath.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RJCP.IO.UnixPath"/> class.
+            </summary>
+            <param name="path">The path that should be parsed and normalized.</param>
+            <exception cref="T:System.ArgumentException">
+            When normalizing <paramref name="path"/>, the parent directory is on the root volume (e.g. <c>\..</c>).
+            </exception>
+        </member>
+        <member name="M:RJCP.IO.UnixPath.CreatePath(System.String)">
+            <summary>
+            Creates the path. To be implemented by the classes deriving from this abstract class.
+            </summary>
+            <param name="path">The path that is to be parsed.</param>
+            <returns>
+            A parsed path, given as a <see cref="T:RJCP.IO.Path"/> object, specific for the Operating System this class
+            represents.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.UnixPath.Append(RJCP.IO.Path)">
+            <summary>
+            Appends the specified path to the current path.
+            </summary>
+            <param name="path">The path object to append to this object.</param>
+            <returns>The appended <see cref="T:RJCP.IO.Path"/>.</returns>
+            <exception cref="T:System.ArgumentException">Invalid path when normalizing.</exception>
+            <remarks>
+            Appends the <paramref name="path"/> to this object and returns a new object if there is a change.
+            <para>Appending a new path has the following rules.</para>
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.UnixPath.GetParent">
+            <summary>
+            Gets the parent of the current path.
+            </summary>
+            <returns>The new parent of this path, or the root volume.</returns>
+        </member>
+        <member name="M:RJCP.IO.UnixPath.GetRelative(RJCP.IO.Path)">
+            <summary>
+            Gets the relative path given a base path.
+            </summary>
+            <param name="basePath">The base path, which will be used to get the relative path.</param>
+            <returns>
+            A new <see cref="T:RJCP.IO.Path"/> that is relative to the <paramref name="basePath"/> that returns this path if
+            appended. i.e. it returns the path that must be applied to the <paramref name="basePath"/> to get this path.
+            The result is trimmed. Comparisons are done case insensitive.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.UnixPath.Trim">
+            <summary>
+            Trims the trailing folder character, if one exists.
+            </summary>
+            <returns>A new <see cref="T:RJCP.IO.Path"/> object with the trailing path trimmed.</returns>
+            <remarks>
+            If the path ends with a directory separator character, it is removed, unless it would make the path from
+            being an absolute path, to a relative path, in which case it is not removed.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.UnixPath.IsTrimmed">
+            <summary>
+            Determines whether this instance is trimmed.
+            </summary>
+            <returns>
+            Returns <see langword="true"/> if this path is trimmed; otherwise, <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.UnixPath.ToString">
+            <summary>
+            Returns the path as a <see cref="T:System.String"/>.
+            </summary>
+            <returns>The path as a <see cref="T:System.String"/>.</returns>
+        </member>
+        <member name="T:RJCP.IO.WindowsPath">
+            <summary>
+            Represents a parsed Window's path.
+            </summary>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:RJCP.IO.WindowsPath"/> class.
+            </summary>
+            <param name="path">The path that should be parsed and normalized.</param>
+            <exception cref="T:System.ArgumentException">
+            <paramref name="path"/> is a DOS path, but the drive letter is invalid.
+            <para>- or -</para>
+            <paramref name="path"/> is a UNC path, but is too short, or has an invalid UNC character.
+            <para>- or -</para>
+            When normalizing <paramref name="path"/>, the parent directory is on the root volume (e.g. <c>C:\..</c>).
+            </exception>
+        </member>
+        <member name="P:RJCP.IO.WindowsPath.IsUnc">
+            <summary>
+            Gets a value indicating whether this instance is a UNC style path.
+            </summary>
+            <value>
+            Returns <see langword="true"/> if this instance is a UNC path (Universal Naming Convention); otherwise,
+            <see langword="false"/>.
+            </value>
+        </member>
+        <member name="P:RJCP.IO.WindowsPath.IsDos">
+            <summary>
+            Gets a value indicating whether this instance is DOS style path.
+            </summary>
+            <value>
+            Returns <see langword="true"/> if this instance is a DOS style path; otherwise, <see langword="false"/>.
+            </value>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.CreatePath(System.String)">
+            <summary>
+            Creates the path. To be implemented by the classes deriving from this abstract class.
+            </summary>
+            <param name="path">The path that is to be parsed.</param>
+            <returns>
+            A parsed path, given as a <see cref="T:RJCP.IO.Path"/> object, specific for the Operating System this class
+            represents.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.Append(RJCP.IO.Path)">
+            <summary>
+            Appends the specified path to the current path.
+            </summary>
+            <param name="path">The path object to append to this object.</param>
+            <returns>The appended <see cref="T:RJCP.IO.Path"/>.</returns>
+            <exception cref="T:System.ArgumentException">
+            Can't append unpinned paths with different root volumes.
+            </exception>
+            <remarks>
+            Appends the <paramref name="path"/> to this object and returns a new object if there is a change.
+            <para>Appending a new path has the following rules.</para>
+            <list type="bullet">
+            <item>
+            If the <paramref name="path"/> to append has no <see cref="P:RJCP.IO.Path.RootVolume"/> and is not
+            <see cref="P:RJCP.IO.Path.IsPinned"/>, then the result is this path, plus the new path.
+            </item>
+            <item>
+            If the <paramref name="path"/> is <see cref="P:RJCP.IO.WindowsPath.IsDos"/>, both must have the same <see cref="P:RJCP.IO.Path.RootVolume"/>
+            to be appended. If <paramref name="path"/> is <see cref="P:RJCP.IO.Path.IsPinned"/>, then the
+            </item>
+            </list>
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.GetParent">
+            <summary>
+            Gets the parent of the current path.
+            </summary>
+            <returns>The new parent of this path, or the root volume.</returns>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.GetRelative(RJCP.IO.Path)">
+            <summary>
+            Gets the relative path given a base path.
+            </summary>
+            <param name="basePath">The base path, which will be used to get the relative path.</param>
+            <returns>
+            A new <see cref="T:RJCP.IO.Path"/> that is relative to the <paramref name="basePath"/> that returns this path if
+            appended. i.e. it returns the path that must be applied to the <paramref name="basePath"/> to get this path.
+            The result is trimmed. Comparisons are done case insensitive.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.GetRelative(RJCP.IO.WindowsPath,System.Boolean)">
+            <summary>
+            Gets the relative path given a base path.
+            </summary>
+            <param name="basePath">The base path, which will be used to get the relative path.</param>
+            <param name="caseSensitive">
+            Set to <see langword="true"/> if the comparison should be done case sensitive. Some Windows file systems are
+            case sensitive, but most are not.
+            </param>
+            <returns>
+            A new <see cref="T:RJCP.IO.Path"/> that is relative to the <paramref name="basePath"/> that returns this path if
+            appended. i.e. it returns the path that must be applied to the <paramref name="basePath"/> to get this path.
+            The result is trimmed. Comparisons are done case sensitive as per <paramref name="caseSensitive"/>. In all
+            cases, the root volume (the drive letter, or UNC path) is always compared with case insensitive.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.Trim">
+            <summary>
+            Trims the trailing folder character, if one exists.
+            </summary>
+            <returns>A new <see cref="T:RJCP.IO.Path"/> object with the trailing path trimmed.</returns>
+            <remarks>
+            If the path ends with a directory separator character, it is removed, unless it would make the path from
+            being an absolute path, to a relative path, in which case it is not removed.
+            </remarks>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.IsTrimmed">
+            <summary>
+            Determines whether this instance is trimmed.
+            </summary>
+            <returns>
+            Returns <see langword="true"/> if this path is trimmed; otherwise, <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="M:RJCP.IO.WindowsPath.ToString">
+            <summary>
+            Returns the path as a <see cref="T:System.String"/>.
+            </summary>
+            <returns>The path as a <see cref="T:System.String"/>.</returns>
+        </member>
+    </members>
+</doc>
